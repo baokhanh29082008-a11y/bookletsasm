@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One City for Every Green Journey — Bộ Sách Báo Cáo Tương Tác</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#4a6a41;
+  --ink:#f1e6c8;
+  --on:#2c3a26;
+  --mute:#b9bfa0;
+  --accent-sage:#7d9a62;
+  --accent-lilac:#a07e45;
+  --accent-sky:#d4a95a;
+  --accent-coral:#8a6a45;
+  --line:rgba(241,230,200,.26);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --w:176px;
+  --h:236px;
+  --d:18px;
+  --reader-fs:15.5px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{
+  background:radial-gradient(ellipse 80% 70% at 50% 55%,#587a4c 0%,#4a6a41 55%,#34502f 100%);
+  color:var(--ink);
+  font:400 14px/1.45 'Be Vietnam Pro',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.32;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .14 0 0 0 0 .08 .44 0 0 0 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#bg{position:fixed;inset:0;z-index:1;pointer-events:none}
+#bg svg{width:100%;height:100%}
+#stage{position:fixed;inset:0;z-index:2;perspective:1900px;touch-action:none;overflow:hidden}
+
+/* 3D Book Cards */
+.book{position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform-style:preserve-3d;cursor:pointer;will-change:transform;transition:filter .25s}
+.book.dr{cursor:grabbing}
+.book.is-hov{filter:drop-shadow(0 0 18px rgba(224,184,101,.48))}
+.sh{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*.2);border-radius:50%;background:rgba(16,12,6,.48);filter:blur(16px);pointer-events:none}
+.b3d{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.b3d>*,.fr{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h)}
+.fr{transform-style:preserve-3d;transform-origin:left;transform:translateZ(calc(var(--d)/2)) rotateY(calc(var(--open,0)*-158deg));border-radius:3px 6px 6px 3px}
+.cv,.inside{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px 6px 6px 3px;overflow:hidden}
+.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16%;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.08) 78%,rgba(255,255,255,.22) 86%,transparent)}
+.sheen{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.72) 46%,transparent 62%);transform:translateX(var(--gx,0))}
+.cv-spine{
+  position:absolute;left:0;top:0;bottom:0;width:16%;z-index:4;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:10px 2px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);
+  border-right:1px solid rgba(255,255,255,.24);
+}
+.cv-code{
+  font:700 calc(var(--w)*.062)/1 'Be Vietnam Pro',sans-serif;
+  background:rgba(20,24,18,.35);padding:3px 4px;border-radius:4px;letter-spacing:.02em;
+}
+.cv-stitle{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font:600 calc(var(--w)*.052)/1.15 'Be Vietnam Pro',sans-serif;
+  letter-spacing:.02em;max-height:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95;
+}
+.cv-body{
+  position:relative;z-index:1;height:100%;padding:12% 10% 10% 22%;
+  display:flex;flex-direction:column;justify-content:space-between;color:#22281c;
+}
+.cv-pill{
+  align-self:flex-start;font:700 calc(var(--w)*.052)/1 'Be Vietnam Pro',sans-serif;
+  text-transform:uppercase;letter-spacing:.06em;
+  padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.55);color:#1e293b;
+}
+.cv-ico{width:calc(var(--w)*.34);height:calc(var(--w)*.34);margin:4px auto;opacity:.86}
+.cv-title{font:700 calc(var(--w)*.084)/1.22 'Merriweather',serif;color:#1e293b;letter-spacing:-.01em}
+.cv-sub{font:500 calc(var(--w)*.054)/1.3 'Be Vietnam Pro',sans-serif;color:rgba(30,41,59,.78);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inside{transform:rotateY(180deg);box-shadow:inset -6px 0 12px rgba(0,0,0,.18)}
+.pg{transform:translateZ(calc(var(--d)/2 - 1.5px));background:#FAF7F0;padding:10% 10% 9% 16%;display:flex;flex-direction:column;font-size:calc(var(--w)*.052);box-shadow:inset 10px 0 14px -8px rgba(0,0,0,.22);border-radius:1px 4px 4px 1px;overflow:hidden;color:#1E293B}
+.pg small{font-size:.8em;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+.pg b{font:700 1.35em/1.25 'Merriweather',serif;margin:.45em 0 .4em}
+.pg p{line-height:1.45;color:#334155;flex:1;overflow:hidden}
+.bk{transform:rotateY(180deg) translateZ(calc(var(--d)/2));border-radius:5px 2px 2px 5px}
+.sp,.fe{width:var(--d)!important;left:calc(var(--d)/-2)!important}
+.sp{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background-image:linear-gradient(90deg,rgba(255,255,255,.22),transparent 40%,rgba(0,0,0,.18))}
+.fe{transform:rotateY(90deg) translateZ(calc(var(--w)/2));background:repeating-linear-gradient(90deg,#f6f1e4 0 1px,#d9d2c0 1px 2px)}
+.tp,.bt{height:var(--d)!important;top:calc(var(--d)/-2)!important;background:repeating-linear-gradient(0deg,#f6f1e4 0 1px,#d9d2c0 1px 2px)}
+.tp{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.bt{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:20;pointer-events:none;height:132px}
+header>*{pointer-events:auto}
+.count{position:absolute;left:24px;top:28px;color:var(--mute);font-size:12.5px}
+.logo{position:absolute;left:50%;top:14px;transform:translateX(-50%);font:700 28px/.9 'Cormorant Garamond',serif;letter-spacing:-.01em;text-align:center}
+.srch{position:absolute;left:50%;top:72px;transform:translateX(-50%);width:min(88vw,380px)}
+.pill{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-radius:99px;background:rgba(30,44,27,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line)}
+.pill input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:13.5px;color:var(--ink)}
+.pill input::placeholder{color:#b9bfa0}
+.pill svg{width:16px;height:16px;flex:none;opacity:.6}
+kbd{font:500 11px 'Be Vietnam Pro';padding:1px 6px;border-radius:5px;box-shadow:0 0 0 1px var(--line);color:var(--mute)}
+.res{position:absolute;left:0;right:0;top:46px;background:rgba(28,42,25,.97);backdrop-filter:blur(14px);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 18px 40px -12px rgba(20,16,10,.45);padding:6px;display:none;max-height:55vh;overflow-y:auto}
+.res.on{display:block}
+.res a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:11px;cursor:pointer}
+.res a.sel,.res a:hover{background:rgba(255,255,255,.1)}
+.th{width:34px;height:44px;border-radius:3px 4px 4px 3px;flex:none;display:grid;place-items:center;font:700 11px 'Be Vietnam Pro';color:#1e293b;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.res b{display:block;font:600 13.5px 'Be Vietnam Pro';color:var(--ink)}.res span{font-size:12px;color:var(--mute)}
+.res mark{background:#d4a95a;border-radius:3px;color:#2c1a0a;padding:0 2px}
+.res .em{padding:14px;color:var(--mute);font-size:13px}
+.shelfw{position:absolute;right:24px;top:20px}
+#shelfBtn{height:40px;padding:0 16px;border-radius:99px;font-weight:500;font-size:13.5px;background:rgba(30,44,27,.88);box-shadow:0 0 0 1px var(--line);display:flex;gap:8px;align-items:center}
+#cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--ink);color:var(--on);font-size:11px;font-weight:700}
+#cnt.bump{animation:bump .5s var(--spring)}
+@keyframes bump{50%{transform:scale(1.45)}}
+.drop{position:absolute;right:0;top:48px;width:270px;background:rgba(28,42,25,.97);backdrop-filter:blur(14px);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 18px 40px -12px rgba(20,16,10,.45);padding:12px;display:none;flex-direction:column;gap:8px}
+.drop.on{display:flex}
+.drop-item{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;cursor:pointer;text-align:left}
+.drop-item:hover{background:rgba(255,255,255,.08)}
+.drop-item b{display:block;font-size:13px;color:var(--ink)}
+.drop-item span{font-size:11.5px;color:var(--mute)}
+.drop p{color:var(--mute);font-size:12.5px;line-height:1.45}
+
+/* Hero */
+.hero{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;transition:transform .9s var(--out),opacity .45s;padding:44px 18px 0}
+body.grid .hero{transform:translateY(-26vh) scale(.52)}
+body.reading .hero{opacity:0;transform:scale(.96)}
+h1{font:600 clamp(34px,4.8vw,78px)/1.05 'Cormorant Garamond',serif;letter-spacing:-.02em;text-shadow:0 1px 0 rgba(255,255,255,.14),0 -1px 0 rgba(40,0,0,.28)}
+h1 em{font-style:italic;color:#e0b865;font-weight:600}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>span{display:block;transform:translateY(110%);animation:rise 1.0s var(--out) forwards}
+.ln:nth-child(2)>span{animation-delay:.1s}
+@keyframes rise{to{transform:none}}
+.mini{display:inline-block;position:relative;width:.62em;height:.84em;vertical-align:-.06em;margin:0 .06em;perspective:300px;transform:rotate(-9deg);transition:transform .5s var(--spring);cursor:pointer;pointer-events:auto}
+.mini:hover{transform:rotate(-9deg) scale(1.12)}
+.mi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--spring)}.mi.f{transform:rotateY(180deg)}
+.mf{position:absolute;inset:0;backface-visibility:hidden;border-radius:2px 3px 3px 2px;box-shadow:0 .08em .14em rgba(0,0,0,.28)}.mf.b{transform:rotateY(180deg)}
+.sub{margin-top:12px;color:var(--mute);font-size:clamp(13.5px,1.15vw,16px);max-width:640px}
+.cta{pointer-events:auto;margin-top:18px;height:42px;padding:0 12px 0 20px;border-radius:99px;background:var(--ink);color:var(--on);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:10px;transition:transform .4s var(--spring)}
+.cta:hover{transform:scale(1.04)}.cta i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--on);color:var(--ink);font-style:normal;transition:transform .4s var(--spring)}.cta:hover i{transform:rotate(-45deg)}
+.chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center;max-width:92vw}
+.chip{display:inline-flex;align-items:center;gap:6px;pointer-events:auto;height:32px;padding:0 13px;border-radius:99px;box-shadow:0 0 0 1px var(--line);background:rgba(30,44,27,.72);font-size:12.5px;transition:.25s}
+.chip:hover{background:rgba(30,44,27,.9)}
+.chip.on{background:var(--ink);color:var(--on);font-weight:600}
+.ci{width:15px;height:15px;display:inline-block}
+
+.hints{position:fixed;left:24px;bottom:22px;z-index:10;color:var(--mute);font-size:12px;transition:opacity .35s}
+.seg{position:fixed;right:24px;bottom:18px;z-index:10;display:flex;padding:3px;border-radius:99px;background:rgba(30,44,27,.88);box-shadow:0 0 0 1px var(--line);transition:opacity .35s}
+.seg button{height:30px;padding:0 14px;border-radius:99px;font-size:12.5px;font-weight:500;transition:.25s}
+.seg .on{background:var(--ink);color:var(--on);font-weight:600}
+body.reading .hints,body.reading .seg{opacity:0;pointer-events:none}
+
+.tip{position:fixed;left:0;top:0;z-index:45;pointer-events:none;background:#1e293b;color:#FAF7F0;padding:8px 14px;border-radius:12px;font-size:12.5px;max-width:340px;box-shadow:0 10px 28px rgba(0,0,0,.35);border:1px solid rgba(224,184,101,.4);opacity:0;transition:opacity .18s}
+.tip.on{opacity:1}
+.tip strong{display:block;color:#e0b865;font-size:11.5px;margin-bottom:2px}
+.toast{position:fixed;left:50%;bottom:72px;z-index:70;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--on);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:500;pointer-events:none;transition:.35s var(--out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Open Book Reading Modal (85vw-92vw, max-width 1100px, height 85vh) */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:60;
+  background:rgba(16,24,14,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity .28s var(--out);
+}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.book-modal{
+  width:min(90vw,1100px);
+  height:85vh;
+  background:#FAF7F0;
+  color:#1E293B;
+  border-radius:16px;
+  box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 0 1px rgba(241,230,200,.35);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(14px) scale(.97);
+  transition:transform .32s var(--out);
+}
+.modal-backdrop.open .book-modal{transform:none}
+
+.bm-head{
+  flex:none;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 22px;
+  background:#F2ECE0;
+  border-bottom:1px solid #E2D9C5;
+}
+.bm-title-wrap{min-width:0;flex:1}
+.bm-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:#3f5c37;margin-bottom:3px;
+}
+.bm-badge{
+  display:inline-block;padding:2px 8px;border-radius:99px;
+  background:#3f5c37;color:#FAF7F0;font-size:11px;
+}
+.bm-head h2{
+  font:700 18px/1.3 'Merriweather',serif;color:#0F172A;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bm-tools{display:flex;align-items:center;gap:8px;flex:none}
+.bm-btn{
+  height:34px;padding:0 12px;border-radius:8px;
+  background:#FDFBF7;border:1px solid #D8CEB8;color:#1E293B;
+  font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  transition:background .15s,border-color .15s;
+}
+.bm-btn:hover{background:#EAE1CF;border-color:#BFA980}
+.bm-btn.saved{background:#3f5c37;color:#FAF7F0;border-color:#3f5c37}
+.bm-close{
+  width:34px;height:34px;border-radius:8px;display:grid;place-items:center;
+  background:#1E293B;color:#FAF7F0;font-size:16px;font-weight:600;
+}
+.bm-close:hover{background:#334155}
+
+/* Two-page book spread with independent vertical scrolling */
+.bm-spread{
+  flex:1;min-height:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#FDFBF7;
+  position:relative;
+}
+.bm-spread.single-col{grid-template-columns:1fr}
+.bm-page{
+  min-height:0;min-width:0;
+  overflow-y:auto;overflow-x:hidden;
+  padding:26px 30px 34px;
+  font-family:'Be Vietnam Pro',system-ui,sans-serif;
+  font-size:var(--reader-fs);
+  line-height:1.65;
+  color:#1E293B;
+  scroll-behavior:smooth;
+}
+.bm-page-left{
+  border-right:1px solid #E5DCC9;
+  box-shadow:inset -16px 0 24px -20px rgba(70,50,20,.22);
+}
+.bm-page-right{
+  box-shadow:inset 16px 0 24px -20px rgba(70,50,20,.18);
+}
+.bm-page::-webkit-scrollbar{width:7px}
+.bm-page::-webkit-scrollbar-track{background:transparent}
+.bm-page::-webkit-scrollbar-thumb{background:#D2C6AF;border-radius:99px}
+.bm-page::-webkit-scrollbar-thumb:hover{background:#B5A486}
+
+/* Typography inside reading pages */
+.bm-page .pg-num{
+  display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:#78716C;margin-bottom:14px;
+  padding-bottom:6px;border-bottom:1px dashed #DFD5C0;
+}
+.bm-page h3{
+  font:700 1.22em/1.35 'Merriweather',serif;color:#14361D;
+  margin:1.15em 0 .55em;
+}
+.bm-page h3:first-of-type{margin-top:.2em}
+.bm-page h4{
+  font:700 1.04em/1.4 'Be Vietnam Pro',sans-serif;color:#1E293B;
+  margin:1.1em 0 .45em;
+}
+.bm-page p{margin-bottom:.85em}
+.bm-page ul{padding-left:1.35em;margin:0 0 1em}
+.bm-page li{margin-bottom:.5em}
+.bm-page ul ul{margin:.4em 0 .35em;list-style-type:circle}
+.bm-page strong{color:#0F172A;font-weight:700}
+
+/* Tables */
+.table-wrap{
+  width:100%;overflow-x:auto;margin:1em 0 1.25em;
+  border-radius:10px;border:1px solid #D7CCB5;background:#FFFFFF;
+  box-shadow:0 2px 10px rgba(30,41,59,.04);
+}
+.table-caption{
+  font:700 .93em/1.4 'Be Vietnam Pro',sans-serif;
+  color:#1E293B;background:#EFE8D8;
+  padding:10px 14px;border-bottom:1px solid #D7CCB5;
+}
+.report-table{
+  width:100%;border-collapse:collapse;font-size:.89em;line-height:1.5;min-width:440px;
+}
+.report-table th{
+  background:#3E5B36;color:#FAF7F0;font-weight:600;text-align:left;
+  padding:9px 11px;border-bottom:2px solid #2D4327;border-right:1px solid rgba(255,255,255,.15);
+  white-space:nowrap;
+}
+.report-table th:last-child{border-right:0}
+.report-table td{
+  padding:9px 11px;border-top:1px solid #E6DEC8;border-right:1px solid #ECE5D3;
+  vertical-align:top;color:#1E293B;
+}
+.report-table td:last-child{border-right:0}
+.report-table tbody tr:nth-child(even){background:#FAF6ED}
+.report-table tbody tr:hover{background:#F3ECD9}
+.report-table td.cell-diff{
+  background:#FEF3C7!important;
+  color:#92400E;font-weight:600;
+  box-shadow:inset 3px 0 0 #D97706;
+}
+.diff-tag{
+  display:inline-block;font-size:.78em;font-weight:700;
+  background:#F59E0B;color:#fff;padding:1px 6px;border-radius:4px;margin-right:4px;
+}
+.report-table tr.row-total td{
+  background:#EFE7D3!important;font-weight:700;border-top:2px solid #C6B799;
+}
+
+/* Figures / Image Placeholders */
+.report-fig{
+  margin:1em 0 1.25em;border:1.5px dashed #BFA980;border-radius:10px;
+  background:#F7F2E6;padding:12px;
+}
+.fig-placeholder{
+  min-height:116px;border-radius:7px;background:linear-gradient(135deg,#EDE5D2 0%,#F5EFE2 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:14px;text-align:center;color:#57534E;position:relative;overflow:hidden;
+}
+.fig-placeholder img{max-width:100%;border-radius:6px;display:block}
+.fig-placeholder svg{width:28px;height:28px;opacity:.6;color:#4a6a41}
+.fig-path{font:600 11.5px 'Be Vietnam Pro',monospace;color:#3f5c37;background:rgba(74,106,65,.12);padding:2px 8px;border-radius:5px}
+.report-fig figcaption{
+  margin-top:9px;font-size:.87em;line-height:1.48;color:#475569;font-style:italic;
+}
+
+/* Footer navigation */
+.bm-foot{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 22px;background:#F2ECE0;border-top:1px solid #E2D9C5;
+}
+.bm-nav-group{display:flex;align-items:center;gap:8px}
+.bm-nav{
+  height:36px;padding:0 14px;border-radius:99px;
+  background:#1E293B;color:#FAF7F0;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;transition:opacity .15s,background .15s;
+}
+.bm-nav:hover:not(:disabled){background:#3f5c37}
+.bm-nav.sec{background:#FDFBF7;color:#1E293B;border:1px solid #CFC3AA}
+.bm-nav.sec:hover:not(:disabled){background:#E7DEC9}
+.bm-nav:disabled{opacity:.38;cursor:not-allowed}
+.bm-status{font-size:12.5px;font-weight:600;color:#475569;padding:0 6px}
+
+@media(max-width:899px){
+  .book-modal{width:95vw;height:90vh}
+  .bm-spread{grid-template-columns:1fr}
+  .bm-page-left{border-right:0;box-shadow:none}
+  .bm-page-right{display:none}
+  .bm-page{padding:18px 18px 26px}
+  .bm-head{padding:12px 14px}
+  .bm-head h2{font-size:15.5px}
+  .bm-foot{padding:10px 14px;justify-content:center}
+}
+@media(max-width:759px){
+  .count,.hints{display:none}
+  h1{font-size:9.2vw}
+  .seg{right:50%;transform:translateX(50%);bottom:14px}
+  .logo{font-size:22px;top:12px}
+  .srch{top:62px}
+  #shelfBtn{padding:0 12px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.ln>span{animation-duration:.01s}}
+</style>
+</head>
+<body class="grid">
+<div id="bg"></div>
+<div id="stage"></div>
+
+<header>
+  <div class="count">9 tập báo cáo · Mục I → VII</div>
+  <div class="logo">Flora<br>Transit</div>
+  <div class="srch">
+    <label class="pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" placeholder="Tìm mục, bảng biểu, O–D, LTS, PA1, MaaS..." autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="res" id="res"></div>
+  </div>
+  <div class="shelfw">
+    <button id="shelfBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14Z"/><path d="M5 19 13 11"/></svg>
+      Đã lưu <span id="cnt">0</span>
+    </button>
+    <div class="drop" id="drop"></div>
+  </div>
+</header>
+
+<main class="hero">
+  <h1>
+    <span class="ln"><span>One City for</span></span>
+    <span class="ln"><span>Every <span class="mini" id="mini" title="Xáo trộn nhẹ các cuốn sách"><span class="mi" id="mi"><span class="mf" id="fa"></span><span class="mf b" id="fb"></span></span></span> <em>Green</em> Journey.</span></span>
+  </h1>
+  <p class="sub">Hệ thống sách tương tác trình bày 100% nguyên văn báo cáo nghiên cứu hành lang Hoàng Sa – Trường Sa (Mục I đến Mục VII).</p>
+  <button class="cta" id="cta"><span id="ctal">Xem Quỹ đạo 3D</span><i>→</i></button>
+  <div class="chips" id="chips"></div>
+</main>
+
+<div class="hints">Kéo để xoay / ném · Cuộn chuột ở chế độ Quỹ đạo · Click vào sách để đọc</div>
+<div class="seg"><button id="so">Quỹ đạo</button><button id="sg" class="on">Kệ 9 cuốn</button></div>
+
+<!-- Reading Modal -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <article class="book-modal" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div class="bm-head">
+      <div class="bm-title-wrap">
+        <div class="bm-kicker">
+          <span class="bm-badge" id="bmCode">I</span>
+          <span id="bmCat">Kế thừa & Mạng lưới</span>
+        </div>
+        <h2 id="bmTitle">Tiêu đề sách</h2>
+      </div>
+      <div class="bm-tools">
+        <button class="bm-btn" id="bmFontDown" title="Thu nhỏ cỡ chữ">A-</button>
+        <button class="bm-btn" id="bmFontUp" title="Phóng to cỡ chữ">A+</button>
+        <button class="bm-btn" id="bmSave">Lưu sách</button>
+        <button class="bm-close" id="bmClose" aria-label="Đóng sách (ESC)">✕</button>
+      </div>
+    </div>
+
+    <div class="bm-spread" id="bmSpread">
+      <section class="bm-page bm-page-left" id="bmPageLeft"></section>
+      <section class="bm-page bm-page-right" id="bmPageRight"></section>
+    </div>
+
+    <div class="bm-foot">
+      <div class="bm-nav-group">
+        <button class="bm-nav sec" id="bmPrevBook">← Sách trước</button>
+        <span class="bm-status" id="bmBookIdx">Sách 1 / 9</span>
+        <button class="bm-nav sec" id="bmNextBook">Sách tiếp theo →</button>
+      </div>
+      <div class="bm-nav-group">
+        <button class="bm-nav" id="bmPrevPage">‹ Trang trước</button>
+        <span class="bm-status" id="bmPageIdx">Trang 1–2 / 2</span>
+        <button class="bm-nav" id="bmNextPage">Trang sau ›</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const PAL = ['#4d6b43','#7d9a62','#d4a95a','#8a6a45','#3a5233'];
+const INK = '#1e293b';
+
+const I = {
+  bike:'<circle cx="95" cy="205" r="32"/><circle cx="205" cy="205" r="32"/><path d="M95 205 125 150h62M125 150l30 55h-60M187 150l18 55M170 150l-8-20h-18M182 132h20"/>',
+  walk:'<circle cx="150" cy="98" r="15"/><path d="M150 118v62M150 135l-30 28M150 135l30 24M150 180l-24 62M150 180l26 62"/>',
+  street:'<path d="M110 250 140 90M190 250 160 90M150 240v-30M150 190v-25M150 150v-20"/><circle cx="70" cy="140" r="26"/><path d="M70 166v50"/><circle cx="232" cy="150" r="20"/><path d="M232 170v46"/>',
+  tram:'<rect x="95" y="115" width="110" height="105" rx="16"/><path d="M95 160h110M150 115v45M118 245l8-25M182 245l-8-25M120 88h60M150 88v27"/><circle cx="125" cy="190" r="5"/><circle cx="175" cy="190" r="5"/>',
+  bus:'<rect x="85" y="125" width="130" height="95" rx="14"/><path d="M85 165h130M120 125v40M150 125v40M180 125v40M158 183l-12 14h14l-10 14"/><circle cx="118" cy="232" r="14"/><circle cx="182" cy="232" r="14"/>',
+  metro:'<circle cx="150" cy="170" r="70"/><circle cx="150" cy="100" r="11"/><circle cx="220" cy="170" r="11"/><circle cx="150" cy="240" r="11"/><circle cx="80" cy="170" r="11"/><path d="M150 100 220 170"/>',
+  hub:'<circle cx="150" cy="195" r="38"/><circle cx="150" cy="195" r="10"/><path d="M150 157v-20M150 233v24M112 195H85M188 195h27"/><path d="M150 137C150 105 177 95 205 100 205 126 182 142 150 137Z"/>'
+};
+const ico = (k, w = 10) => `<svg viewBox="50 70 200 200" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+const fig = (src, caption) => `
+<figure class="report-fig">
+  <div class="fig-placeholder">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/>
+    </svg>
+    <span class="fig-path">src="${src}"</span>
+    <span style="font-size:12px">Khung ảnh chờ thay thế — đặt ảnh vào <code>${src}</code></span>
+  </div>
+  <figcaption>${caption}</figcaption>
+</figure>`;
+
+/* 9 Books — 100% Verbatim Content from Report (Mục I -> VII) */
+const BOOKS = [
+  {
+    id: 'book-1',
+    code: 'I',
+    spineTitle: 'I. Kế thừa & Phạm vi',
+    coverTitle: 'I. Kế thừa từ giữa kỳ và phạm vi khảo sát',
+    subtitle: 'Ba khái niệm nền tảng (ED, ND, LTS) và ba nhận định cần kiểm chứng',
+    category: 'Kế thừa & Mạng lưới',
+    icon: 'street',
+    accentColor: '#e9dfbe',
+    spineColor: '#7f734b',
+    insideColor: '#4d6b43',
+    pages: [
+      `
+      <span class="pg-num">Mục I · Trang 1</span>
+      <h3>I. Kế thừa từ giữa kỳ và phạm vi khảo sát</h3>
+      <h4>1. Kế thừa từ giữa kỳ</h4>
+      <p>Giữa kỳ, nhóm dùng ba khái niệm: khoảng cách đường thẳng (ED), khoảng cách mạng lưới (ND) và mức căng thẳng giao thông (LTS). Vấn đề nhận diện được là nhiều điểm ở hai bờ kênh gần nhau theo đường chim bay, nhưng tuyến xe đạp thực tế có thể dài hơn nhiều vì phải qua cầu, dạ cầu và đường một chiều. Theo góp ý của giảng viên, ba nhận định được giữ ở dạng cần kiểm chứng, chưa phải kết luận:</p>
+      <ul>
+        <li>Đường một chiều kết hợp vị trí cầu, dạ cầu và nút giao có thể làm tăng quãng đường đi vòng (kiểm ở Phần II).</li>
+        <li>Hành lang có thể có LTS cao với người đi xe đạp phổ thông (đánh giá ở Phần III).</li>
+        <li>Dải phân cách hoặc làn riêng có thể giảm LTS tại đoạn can thiệp, nhưng an toàn cả chuyến đi còn phụ thuộc nút giao và tính liên tục của mạng lưới (phản hồi sơ bộ ở Phần III, chưa kiểm vì chưa khảo sát phương án can thiệp).</li>
+      </ul>
+      `,
+      `
+      <span class="pg-num">Mục I · Trang 2 · Lộ trình đọc bộ báo cáo</span>
+      <h3>Cấu trúc 9 tập trong bộ báo cáo</h3>
+      <p>Nội dung nghiên cứu hành lang Hoàng Sa – Trường Sa được phân bổ nguyên văn qua 9 cuốn sách theo trình tự từ Mục I đến Mục VII:</p>
+      <ul>
+        <li><strong>Sách 1 (I):</strong> Kế thừa từ giữa kỳ và phạm vi khảo sát.</li>
+        <li><strong>Sách 2 (II.1):</strong> Khoảng cách mạng lưới và mức độ đi vòng của ba cặp O–D (Phần 1: Câu hỏi phụ, Ba cặp O–D, Bảng 2, Cách tính).</li>
+        <li><strong>Sách 3 (II.2):</strong> Khoảng cách mạng lưới và mức độ đi vòng của ba cặp O–D (Phần 2: Bảng 3, Nhận xét, Kết luận & 4 khung ảnh minh họa).</li>
+        <li><strong>Sách 4 (III.1):</strong> Khảo sát thực địa và nhận xét về LTS (Phần 1: Phương pháp, Quan sát, Phỏng vấn PV1–PV4 & Bảng 4).</li>
+        <li><strong>Sách 5 (III.2):</strong> Khảo sát thực địa và nhận xét về LTS (Phần 2: Bảng 5, Nguyên tắc mắt xích yếu nhất & Kết luận phần III).</li>
+        <li><strong>Sách 6 (IV):</strong> Đánh giá vùng tiếp cận (Catchment Area) bằng xe đạp từ điểm O (Bảng 6, Bảng 7).</li>
+        <li><strong>Sách 7 (V):</strong> Đề xuất giải pháp cải thiện (PA1 & PA2, Bảng 8).</li>
+        <li><strong>Sách 8 (VI):</strong> So sánh và lựa chọn phương án (Bảng 9).</li>
+        <li><strong>Sách 9 (VII):</strong> Kết nối với giao thông công cộng (MaaS, Bảng 11).</li>
+      </ul>
+      `
+    ]
+  },
+  {
+    id: 'book-2',
+    code: 'II.1',
+    spineTitle: 'II.1 Mạng lưới & O–D',
+    coverTitle: 'II. Khoảng cách mạng lưới và mức độ đi vòng của ba cặp O–D (Phần 1)',
+    subtitle: 'Câu hỏi đường một chiều, Bảng 2 các điểm O–D và công thức Circuity',
+    category: 'Kế thừa & Mạng lưới',
+    icon: 'bike',
+    accentColor: '#d4a95a',
+    spineColor: '#8d6b2d',
+    insideColor: '#2c3a26',
+    pages: [
+      `
+      <span class="pg-num">Mục II (Phần 1) · Trang 1</span>
+      <h3>II. Khoảng cách mạng lưới và mức độ đi vòng của ba cặp O–D (Phần 1)</h3>
+      <h4>1. Câu hỏi phụ: đường một chiều có luôn gây bất lợi?</h4>
+      <p>Nhóm không mặc định đường một chiều luôn bất lợi cho xe đạp. Tác động phụ thuộc vị trí xuất phát, chiều đi và cấu trúc mạng lưới xung quanh (khoảng cách giữa các cầu, có hay không cặp đường song song ngược chiều). Chính vì vậy nhóm đặt ra 2 câu hỏi và kiểm chứng bằng cách đo ND riêng cho từng chiều:</p>
+      <ul>
+        <li>Đi ngược chiều lưu thông có làm tăng quãng đường vòng không?</li>
+        <li>Đi cùng chiều lưu thông có thể không phát sinh quãng đường vòng không?</li>
+      </ul>
+      <p>Bài chỉ tính tuyến hợp lệ, vì xe đạp cũng phải theo chiều đường một chiều và đi ngược chiều bị xử phạt (LuatVietnam, 2026).</p>
+
+      <h4>2. Ba cặp O–D</h4>
+      <p>Nhóm chọn một điểm xuất phát O và ba điểm đến D, mỗi D đại diện một hướng tiếp cận khác nhau:</p>
+      <ul>
+        <li>D1 (cùng bờ, phía đông): kiểm chênh lệch giữa hai chiều do đường một chiều.</li>
+        <li>D2 (khác bờ, qua cầu Trần Khánh Dư): kiểm kết nối giữa hai bờ kênh.</li>
+        <li>D3 (cùng bờ, phía tây): kiểm hướng ngược D1 và đoạn đi qua dạ cầu Kiệu.</li>
+      </ul>
+      `,
+      `
+      <span class="pg-num">Mục II (Phần 1) · Trang 2</span>
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 2. Các điểm O và D</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Địa điểm</th>
+              <th>Tọa độ WGS84</th>
+              <th>Bờ kênh, phường</th>
+              <th>ED từ O (m)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>O</strong></td>
+              <td>Giao lộ Hoàng Sa – hẻm 53 Trần Khánh Dư</td>
+              <td>10.794607, 106.692375</td>
+              <td>Bờ nam, P. Tân Định</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>D1</strong></td>
+              <td>Thảo Cầm Viên (cổng chính, giao lộ Nguyễn Bỉnh Khiêm – Lê Duẩn)</td>
+              <td>10.7873344, 106.7050566</td>
+              <td>Bờ nam, P. Sài Gòn</td>
+              <td>1.604</td>
+            </tr>
+            <tr>
+              <td><strong>D2</strong></td>
+              <td>Quan Âm Tu Viện, 384 Trường Sa</td>
+              <td>10.7960505, 106.6887742</td>
+              <td>Bờ bắc, P. Cầu Kiệu</td>
+              <td>425</td>
+            </tr>
+            <tr>
+              <td><strong>D3</strong></td>
+              <td>Chùa Vĩnh Nghiêm, 339 Nam Kỳ Khởi Nghĩa</td>
+              <td>10.79039, 106.6822801</td>
+              <td>Bờ nam, P. Xuân Hòa</td>
+              <td>1.198</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      ${fig('/images/hinh-1-osrm-od.png', 'Hình 1. O, ba D và sáu tuyến xe đạp (OSRM của FOSSGIS, hồ sơ xe đạp, dữ liệu OpenStreetMap, truy xuất 29/11/2026)')}
+
+      <h4>3. Cách tính</h4>
+      <ul>
+        <li>Circuity = ND / ED (Levinson &amp; El-Geneidy, 2009). Bằng 1 khi tuyến trùng đường thẳng, càng lớn càng phải đi vòng; chỉ số này không phản ánh mức an toàn.</li>
+        <li>ED: khoảng cách đường thẳng giữa hai tọa độ.</li>
+        <li>ND: độ dài tuyến thực tế, đo riêng từng chiều O → D và D → O, tuân theo chiều đường một chiều. Không tuyến nào có đoạn dắt bộ.</li>
+        <li>Chênh lệch hai chiều = ND(D → O) − ND(O → D), tính phần trăm so với chiều đi.</li>
+      </ul>
+      `
+    ]
+  },
+  {
+    id: 'book-3',
+    code: 'II.2',
+    spineTitle: 'II.2 Circuity & Thực địa',
+    coverTitle: 'II. Khoảng cách mạng lưới và mức độ đi vòng của ba cặp O–D (Phần 2)',
+    subtitle: 'Kết quả Bảng 3, nhận xét chi tiết, kết luận và 4 hình ảnh minh họa Mục II',
+    category: 'Kế thừa & Mạng lưới',
+    icon: 'bike',
+    accentColor: '#b5c79a',
+    spineColor: '#5c783f',
+    insideColor: '#3a5233',
+    pages: [
+      `
+      <span class="pg-num">Mục II (Phần 2) · Trang 1</span>
+      <h3>II. Khoảng cách mạng lưới và mức độ đi vòng của ba cặp O–D (Phần 2)</h3>
+      <h4>4. Kết quả</h4>
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 3. ED, ND và Circuity của sáu tuyến</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Cặp</th>
+              <th>Chiều</th>
+              <th>ED (m)</th>
+              <th>ND (m)</th>
+              <th>Circuity</th>
+              <th>Chênh lệch hai chiều</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>O–D1</td>
+              <td>O → D1</td>
+              <td>1.604</td>
+              <td>1.976,2</td>
+              <td>1,23</td>
+              <td>D1 → O dài hơn 141,5 m (+7,2%)</td>
+            </tr>
+            <tr>
+              <td>O–D1</td>
+              <td>D1 → O</td>
+              <td>1.604</td>
+              <td>2.117,7</td>
+              <td>1,32</td>
+              <td><em>(như trên)</em></td>
+            </tr>
+            <tr>
+              <td>O–D2</td>
+              <td>O → D2</td>
+              <td>425</td>
+              <td>713,5</td>
+              <td>1,68</td>
+              <td>D2 → O ngắn hơn 31,3 m (−4,4%)</td>
+            </tr>
+            <tr>
+              <td>O–D2</td>
+              <td>D2 → O</td>
+              <td>425</td>
+              <td>682,2</td>
+              <td>1,61</td>
+              <td><em>(như trên)</em></td>
+            </tr>
+            <tr>
+              <td>O–D3</td>
+              <td>O → D3</td>
+              <td>1.198</td>
+              <td>1.455,2</td>
+              <td>1,21</td>
+              <td>D3 → O ngắn hơn 99,4 m (−6,8%)</td>
+            </tr>
+            <tr>
+              <td>O–D3</td>
+              <td>D3 → O</td>
+              <td>1.198</td>
+              <td>1.355,8</td>
+              <td>1,13</td>
+              <td><em>(như trên)</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>5. Nhận xét</h4>
+      <ul>
+        <li>Cả sáu tuyến đều dài hơn đường thẳng: Circuity từ 1,13 đến 1,68. Chỉ D3 → O (1,13) thấp hơn mốc tham khảo 1,20 của Chou et al. (2023, Copenhagen); mốc này là tỷ số trung bình theo khu vực ở Copenhagen, không phải ngưỡng đạt hay không đạt.</li>
+        <li>O–D2 gần nhất nhưng đi vòng nhiều nhất (1,68 và 1,61). Cầu Trần Khánh Dư chỉ cách O 203,9 m; phần vòng nằm ở hai đầu cầu do không rẽ trái thẳng được (O → D2 chạy 107,3 m về phía đông rồi quay lại; D2 → O vòng qua hẻm 53/1). Nếu được rẽ thẳng, Circuity ước tính chỉ còn khoảng 1,14–1,17.</li>
+      </ul>
+      `,
+      `
+      <span class="pg-num">Mục II (Phần 2) · Trang 2</span>
+      <ul>
+        <li>O–D1 cho thấy tác động của đường một chiều:
+          <ul>
+            <li>Đi cùng chiều (O → D1): Tuyến đi thẳng theo chiều đường Nguyễn Bỉnh Khiêm nên không phát sinh đường vòng lớn (hệ số 1,23).</li>
+            <li>Đi ngược chiều (D1 → O): Do bị cấm đi ngược chiều, lộ trình phải vòng 278,6 m qua Lê Duẩn – Đinh Tiên Hoàng, khiến quãng đường dài hơn 141,5 m (hệ số 1,32).</li>
+          </ul>
+        </li>
+        <li>O–D3 có Circuity thấp nhất (1,21 và 1,13): lối đi dưới dạ cầu Kiệu giúp tuyến chạy liền trên Hoàng Sa; chiều về ngắn hơn 99,4 m nhờ đi tắt qua hẻm 384 Nam Kỳ Khởi Nghĩa. Đoạn Hoàng Sa đứt khoảng 260 m trong OSM không làm tuyến dài thêm, nhưng làm đường ven kênh mất liên tục.</li>
+        <li>Hai chiều của cùng một cặp có thể khác nhau, từ −6,8% đến +7,2%; cần đo riêng từng chiều thay vì dùng một giá trị chung.</li>
+      </ul>
+
+      <h4>KẾT LUẬN</h4>
+      <ul>
+        <li>Đi ngược chiều có làm tăng đường vòng không? → Có dấu hiệu rõ rệt. Trên cặp O–D1, chiều về D1 → O bị chặn ngược chiều trên đường Nguyễn Bỉnh Khiêm nên phải vòng 278,6 m qua Lê Duẩn – Đinh Tiên Hoàng, khiến quãng đường dài hơn 141,5 m (Circuity 1,32).</li>
+        <li>Đi cùng chiều có tránh được đường vòng không? → Chỉ hạn chế, không triệt tiêu hoàn toàn. Chiều đi cùng chiều O → D1 đi thẳng nên không phải vòng xa (Circuity giảm còn 1,23), nhưng tuyến vẫn dài hơn đường thẳng 23%. Thực tế, đường vòng vẫn phát sinh do các yếu tố khác như cấm rẽ trái ở hai đầu cầu Trần Khánh Dư (O–D2 có Circuity cao nhất: 1,68 và 1,61).</li>
+        <li>Giới hạn: Kết luận này mới dừng ở mức gợi mở vì số lượng tuyến đối chiếu còn ít (chỉ rõ ở cặp O–D1) và dữ liệu chiều đường lấy từ OSM chưa hoàn toàn đồng nhất (đoạn Hoàng Sa gần O–D3).</li>
+      </ul>
+      `,
+      `
+      <span class="pg-num">Mục II (Phần 2) · Trang 3 · Hình ảnh minh họa</span>
+      <h4>HÌNH ẢNH MINH HỌA MỤC II:</h4>
+      ${fig('/images/muc2-hinh-1-cau-tkd.jpg', 'Khung ảnh 1: O–D2 Cầu Trần Khánh Dư (đường một chiều tại O–D1 và hạn chế rẽ tại O–D2)')}
+      ${fig('/images/muc2-hinh-2-bien-p102.jpg', 'Khung ảnh 2: Biển Cấm đi ngược chiều (P.102) đặt ngay trên trục Nguyễn Bỉnh Khiêm dọc hàng rào Thảo Cầm Viên (D1) xác nhận thực tế chiều D1 → O không thể chạy thẳng ngược tuyến mà bắt buộc phải rẽ vòng qua hành lang Lê Duẩn – Đinh Tiên Hoàng')}
+      `,
+      `
+      <span class="pg-num">Mục II (Phần 2) · Trang 4 · Hình ảnh minh họa</span>
+      ${fig('/images/muc2-hinh-3-phan-dinh-phung.jpg', 'Khung ảnh 3: Hệ thống biển báo phân luồng trên trục Phan Đình Phùng – Cầu Kiệu (nút tiếp cận Quan Âm Tu Viện) minh họa các ràng buộc cấm rẽ/hạn chế chuyển hướng tại đầu cầu, khiến quỹ đạo O–D2 phát sinh đoạn vòng do nút giao chứ không phải do lệch chiều đường một chiều như O–D1.')}
+      ${fig('/images/muc2-hinh-4-da-cau-kieu.jpg', 'Khung ảnh 4: Lối đi dưới dạ cầu Kiệu giúp tuyến chạy liền trên Hoàng Sa')}
+      `
+    ]
+  },
+  {
+    id: 'book-4',
+    code: 'III.1',
+    spineTitle: 'III.1 Thực địa & PV1–4',
+    coverTitle: 'III. Khảo sát thực địa và nhận xét về LTS (Phần 1)',
+    subtitle: 'Phương pháp, kết quả quan sát thuận lợi/bất cập và tóm tắt PV1–PV4 (Bảng 4)',
+    category: 'Thực địa & LTS',
+    icon: 'walk',
+    accentColor: '#c99a76',
+    spineColor: '#8f6a4b',
+    insideColor: '#4d6b43',
+    pages: [
+      `
+      <span class="pg-num">Mục III (Phần 1) · Trang 1</span>
+      <h3>III. Khảo sát thực địa và nhận xét về LTS (Phần 1)</h3>
+      <p>Phần II cho biết tuyến dài hơn bao nhiêu nhưng chưa cho biết tuyến đó dễ chịu hay căng thẳng với người đi xe đạp. Phần này khảo sát hiện trạng để đánh giá sơ bộ LTS.</p>
+
+      <h4>1. Phương pháp và phạm vi</h4>
+      <ul>
+        <li><strong>Quan sát:</strong> ghi nhận hạ tầng, tổ chức giao thông, nút giao và tính liên tục tại các vị trí chốt trên hai chiều O → D và D → O. Nhóm cụ thể hóa thành bốn nhóm tiêu chí: (1) tổ chức giao thông, (2) nút giao và đầu cầu, (3) hành vi thích ứng của người đi xe đạp, (4) môi trường và tâm lý.</li>
+        <li><strong>Phỏng vấn:</strong> bốn người đạp xe thường xuyên trên tuyến (PV1–PV4), hỏi đáp ngắn về thời điểm đi, cảm nhận khi đi chung với xe cơ giới, khó khăn ở nút giao và cầu, nhu cầu làn riêng, mức chấp nhận đi vòng và khả năng kết hợp phương tiện công cộng.</li>
+      </ul>
+
+      <h4>2. Kết quả quan sát</h4>
+      <ul>
+        <li><strong>Thuận lợi:</strong> Nhiều đoạn dọc trục có mặt đường nhựa bằng phẳng, không gian ven kênh thoáng và có cây xanh bóng mát. Trên một số đoạn thẳng ít giao cắt, đường một chiều giúp người đi đúng chiều không gặp dòng xe đối đầu.</li>
+      </ul>
+      ${fig('/images/muc3-thuan-loi-ven-kenh.jpg', 'Hiện trạng thuận lợi ven kênh')}
+      <ul>
+        <li><strong>Bất cập:</strong> Tuyến chưa có làn riêng cho xe đạp; xe đạp đi chung làn hỗn hợp với xe máy và ô tô. Phương tiện đỗ dọc lề trước nhà dân, hàng quán chắn lối và buộc xe đạp đánh lái ra giữa lòng đường. Tại nút giao và đầu cầu có nhiều hướng rẽ cắt ngang, thiếu vạch chờ và đảo trú an toàn cho xe đạp, lối lên xuống cầu chưa thuận tiện.</li>
+      </ul>
+      ${fig('/images/muc3-bat-cap-nut-giao.jpg', 'Hiện trạng bất cập — đi chung làn, xe đỗ lấn lề, nút giao')}
+      `,
+      `
+      <span class="pg-num">Mục III (Phần 1) · Trang 2</span>
+      <h4>3. Kết quả phỏng vấn</h4>
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 4. Tóm tắt bốn cuộc phỏng vấn</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Người</th>
+              <th>Nội dung trả lời chính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PV1</strong></td>
+              <td>Đã quen đạp xe trên Hoàng Sa – Trường Sa và thấy không có bất cập.</td>
+            </tr>
+            <tr>
+              <td><strong>PV2</strong></td>
+              <td>Đi lâu, đã quen, có thói quen nhường đường cho xe cơ giới; ở giao lộ phải xuống dắt bộ vì xe quá đông. Có làn riêng thì càng tốt và chấp nhận đi vòng xa hơn để đi an toàn hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>PV3</strong></td>
+              <td>Đạp xe sau giờ làm trong tuần và sáng Chủ nhật. Thấy không an toàn khi đi chung với xe máy, ô tô; kẹt xe liên tục ở nút giao và cầu. Chắc chắn đi thường xuyên hơn nếu có làn riêng vì không sợ bị tông từ phía sau; muốn có làn được bảo vệ. Đi vòng tùy thời điểm: việc gấp thì chọn đường gần.</td>
+            </tr>
+            <tr>
+              <td><strong>PV4</strong></td>
+              <td>Đạp xe sáng sớm thứ Bảy, Chủ nhật vì khỏe người và thư giãn. Rất chú ý và tuân thủ đèn tín hiệu khi qua cầu, giao lộ; cho rằng đường kết nối không nhiều và không rộng. Cho biết đi nhiều vòng trên đoạn Hoàng Sa – Trường Sa. Mong kết hợp được Metro, xe buýt, xe buýt đường sông.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      ${fig('/images/muc3-phong-van-thuc-dia.jpg', 'Ghi nhận phỏng vấn thực địa')}
+
+      <p>Bốn câu trả lời không giống nhau. PV1 cho rằng không có bất cập gì. PV2 cũng nói đã quen, nhưng thực tế phải dắt bộ ở giao lộ và nhường xe cơ giới, nghĩa là hành vi cho thấy căng thẳng dù lời nói là “đã quen”. PV3 thấy không an toàn và gặp kẹt xe liên tục ở nút giao và cầu. PV4 không nêu bất an về an toàn nhưng cho rằng đường kết nối ít và hẹp, và phải đi nhiều vòng. Hai người (PV2, PV3) mong có làn riêng; PV2 chấp nhận đi vòng để an toàn hơn, còn PV3 chỉ chấp nhận khi không vội.</p>
+      `
+    ]
+  },
+  {
+    id: 'book-5',
+    code: 'III.2',
+    spineTitle: 'III.2 Sơ bộ LTS',
+    coverTitle: 'III. Khảo sát thực địa và nhận xét về LTS (Phần 2)',
+    subtitle: 'Bảng 5 LTS sơ bộ, nguyên tắc mắt xích yếu nhất và kết luận phần III',
+    category: 'Thực địa & LTS',
+    icon: 'walk',
+    accentColor: '#e6c98a',
+    spineColor: '#9c7c3b',
+    insideColor: '#2c3a26',
+    pages: [
+      `
+      <span class="pg-num">Mục III (Phần 2) · Trang 1</span>
+      <h3>III. Khảo sát thực địa và nhận xét về LTS (Phần 2)</h3>
+      <h4>4. Nhận xét của nhóm về LTS</h4>
+      <p>Các nhận xét dưới đây là ý kiến của nhóm rút ra từ dữ liệu đã khảo sát, không phải kết quả đo LTS chính thức. Mức LTS được gán theo từng loại vị trí, kèm bằng chứng và độ tin cậy; LTS của một hành trình được tổng hợp theo mắt xích cao nhất.</p>
+
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 5. LTS sơ bộ theo loại vị trí (nhận định của nhóm)</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Loại vị trí</th>
+              <th>Dấu hiệu từ khảo sát</th>
+              <th>LTS sơ bộ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Đoạn thẳng ven kênh, ít giao cắt</td>
+              <td>Mặt đường phẳng, có bóng mát, đường một chiều không có dòng đối đầu; vẫn đi chung làn, không phân tách</td>
+              <td><strong>2–3</strong></td>
+            </tr>
+            <tr>
+              <td>Đoạn có xe đỗ lấn lề</td>
+              <td>Xe đạp phải ra giữa lòng đường</td>
+              <td><strong>3</strong></td>
+            </tr>
+            <tr>
+              <td>Nút giao và đầu cầu</td>
+              <td>Kẹt xe liên tục (PV3), phải dắt bộ (PV2), nhiều hướng rẽ cắt ngang, thiếu vạch chờ và đảo trú</td>
+              <td><strong>3–4</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong>Nguyên tắc mắt xích yếu nhất:</strong> Theo Mekuria, Furth và Nixon (2012, tr. 2, 7), mức LTS của cả tuyến do đoạn căng thẳng nhất quyết định thay vì tính trung bình (ví dụ: đoạn 2–2–4 thì cả tuyến là 4). Tại hành lang này, dù các đoạn ven kênh chỉ ở mức 2–3, nhưng hành trình qua nút giao hoặc đầu cầu mức 3–4 (như tuyến O–D2 qua cầu Trần Khánh Dư) sẽ mang mức LTS 3–4. Điều này hoàn toàn khớp với cách nhóm đánh giá riêng từng đoạn và nút giao trước khi tổng hợp cho từng lộ trình, thay vì gán một nhãn chung cho cả khu vực.</li>
+      </ul>
+      `,
+      `
+      <span class="pg-num">Mục III (Phần 2) · Trang 2</span>
+      <ul>
+        <li><strong>LTS biến thiên theo vị trí; nút giao và đầu cầu là điểm quyết định:</strong> Đoạn thẳng có thể chấp nhận được, nhưng hành trình bị ngắt quãng khi người đi phải dừng, dắt bộ hoặc chen vào dòng xe cắt ngang.</li>
+      </ul>
+      ${fig('/images/muc3-nut-giao-dau-cau.jpg', 'Minh họa nút giao & đầu cầu')}
+      <ul>
+        <li><strong>“Quen đi” không đồng nghĩa với an toàn.</strong> PV1 và PV2 đều nói đã quen, nhưng PV2 vẫn phải xuống dắt bộ và luôn nhường xe cơ giới. Nhóm cho rằng thói quen là điều đáng lo nhất: người dùng thích nghi với rủi ro đến mức không còn nhận ra mình đang ở trong tình huống nguy hiểm. Đây là cảm nhận an toàn, chưa phải mức an toàn thực tế.</li>
+        <li><strong>Cảm nhận khác nhau có thể do thời điểm và người dùng.</strong> PV4 đạp sáng sớm cuối tuần để thư giãn và không nêu bất an, còn PV3 đạp sau giờ làm và gặp kẹt xe.</li>
+      </ul>
+      ${fig('/images/muc3-luu-luong-thoi-diem.jpg', 'Minh họa lưu lượng theo thời điểm')}
+      <ul>
+        <li><strong>Nỗi lo chính là bị xe cơ giới tông từ phía sau (PV3)</strong>, gắn với việc dùng chung làn không phân tách; vì vậy nhu cầu làn riêng xuất hiện ở cả PV2 và PV3.</li>
+      </ul>
+
+      <h4>5. Kết luận của phần III</h4>
+      <p>Từ bốn phỏng vấn và quan sát thực địa, nhóm nhận định LTS của hành lang không đồng đều: đoạn thẳng ven kênh dễ chịu hơn, còn nút giao và đầu cầu căng thẳng nhất. Vì LTS của hành trình do mắt xích cao nhất quyết định, nút giao và đầu cầu là nơi cần ưu tiên đánh giá; cảm nhận an toàn của người dùng cũng khác nhau theo thói quen, thời điểm đi và mức chấp nhận rủi ro.</p>
+      `
+    ]
+  },
+  {
+    id: 'book-6',
+    code: 'IV',
+    spineTitle: 'IV. Vùng tiếp cận',
+    coverTitle: 'IV. Đánh giá vùng tiếp cận (Catchment Area) bằng xe đạp từ điểm O',
+    subtitle: 'So sánh vùng tiếp cận theo ED, ND (Bảng 6) và kết hợp LTS sơ bộ (Bảng 7)',
+    category: 'Vùng tiếp cận & Giải pháp',
+    icon: 'hub',
+    accentColor: '#9db587',
+    spineColor: '#56703f',
+    insideColor: '#34502f',
+    pages: [
+      `
+      <span class="pg-num">Mục IV · Trang 1</span>
+      <h3>IV. Đánh giá vùng tiếp cận (Catchment Area) bằng xe đạp từ điểm O</h3>
+      <p><strong>Cách làm.</strong> Từ O, nhóm kiểm tra ba điểm đến D1–D3 có nằm “trong vùng” (khoảng cách ≤ ngưỡng 1.300 / 1.500 / 2.000 m) hay không, theo ba cách:<br>
+      (1) đường thẳng (ED);<br>
+      (2) đường thực tế từng chiều (ND, Bảng 3);<br>
+      (3) ND kèm LTS theo nguyên tắc mắt xích yếu nhất (Mekuria và cs., 2012), với mức LTS ≤ 3 và ≤ 2 lấy từ Bảng 5. Ngưỡng là ngưỡng minh họa do nhóm chọn; LTS là sơ bộ.</p>
+
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 6. Trong/ngoài vùng tiếp cận theo khoảng cách (ND: O → D / D → O; ô tô màu: ND khác ED)</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Điểm</th>
+              <th>ED (m)</th>
+              <th>ND (m)</th>
+              <th>1.300 m</th>
+              <th>1.500 m</th>
+              <th>2.000 m</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>D1</strong></td>
+              <td>1.604</td>
+              <td>1.976,2 / 2.117,7</td>
+              <td>ED: ngoài / ND: ngoài / ngoài</td>
+              <td>ED: ngoài / ND: ngoài / ngoài</td>
+              <td class="cell-diff"><span class="diff-tag">ND ≠ ED</span>ED: trong / ND: trong / ngoài</td>
+            </tr>
+            <tr>
+              <td><strong>D2</strong></td>
+              <td>425</td>
+              <td>713,5 / 682,2</td>
+              <td>ED: trong / ND: trong / trong</td>
+              <td>ED: trong / ND: trong / trong</td>
+              <td>ED: trong / ND: trong / trong</td>
+            </tr>
+            <tr>
+              <td><strong>D3</strong></td>
+              <td>1.198</td>
+              <td>1.455,2 / 1.355,8</td>
+              <td class="cell-diff"><span class="diff-tag">ND ≠ ED</span>ED: trong / ND: ngoài / ngoài</td>
+              <td>ED: trong / ND: trong / trong</td>
+              <td>ED: trong / ND: trong / trong</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      `,
+      `
+      <span class="pg-num">Mục IV · Trang 2</span>
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 7. Trong/ngoài vùng tiếp cận khi xét thêm LTS (sơ bộ)</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Điểm</th>
+              <th>Mắt xích yếu nhất (Phần III)</th>
+              <th>LTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>D2</strong></td>
+              <td>Hai đầu cầu Trần Khánh Dư: rẽ cắt ngang, thiếu vạch chờ, phải dắt bộ</td>
+              <td><strong>3–4</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Nhận xét</h4>
+      <ul>
+        <li>Theo khoảng cách: vùng theo ND hẹp hơn theo ED. D3 ở ngưỡng 1.300 m trong vùng theo ED nhưng ngoài vùng theo ND; D1 ở ngưỡng 2.000 m chỉ vào vùng theo chiều O → D1 (Bảng 3, 6).</li>
+        <li>Khi xét thêm LTS: D2, điểm gần nhất (ED 425 m), qua đầu cầu Trần Khánh Dư có LTS 3–4 (nhóm nhận định, Bảng 5; quan sát và PV2, PV3, Phần III). D2 ngoài vùng nếu yêu cầu LTS ≤ 2, chưa xác nhận nếu LTS ≤ 3 (Bảng 7).</li>
+      </ul>
+
+      <p><strong>Kết luận.</strong> Khoảng cách ngắn chưa đồng nghĩa với tiếp cận được bằng xe đạp; phải xét cả đường vòng và mắt xích căng thẳng nhất, và đầu cầu Trần Khánh Dư là nơi cần ưu tiên cải thiện.</p>
+      `
+    ]
+  },
+  {
+    id: 'book-7',
+    code: 'V',
+    spineTitle: 'V. Giải pháp PA1–PA2',
+    coverTitle: 'V. Đề xuất giải pháp cải thiện',
+    subtitle: 'Baseline hiện trạng và hai phương án PA1, PA2 (Bảng 8)',
+    category: 'Vùng tiếp cận & Giải pháp',
+    icon: 'hub',
+    accentColor: '#d9b98a',
+    spineColor: '#916c3e',
+    insideColor: '#4d6b43',
+    pages: [
+      `
+      <span class="pg-num">Mục V · Trang 1</span>
+      <h3>V. Đề xuất giải pháp cải thiện</h3>
+      <p>Baseline là hiện trạng, dùng làm mốc so sánh (Dodgson et al., 2009): cả sáu hành trình đều dài hơn đường thẳng (Circuity 1,13–1,68, Bảng 3) và mắt xích đầu cầu có LTS 3–4 (Bảng 5). Hai phương án nhắm vào hai vấn đề ưu tiên:</p>
+      <ul>
+        <li>PA1 giảm đường vòng và nối thông tuyến;</li>
+        <li>PA2 giảm căng thẳng tại nút giao đầu cầu.</li>
+      </ul>
+      <p>Cơ sở: kênh làm tăng độ vòng, thêm kết nối qua kênh làm giảm độ vòng (Chou et al., 2023); làn phân tách và nút giao rõ ràng giảm căng thẳng (Mekuria et al., 2012; Monsere et al., 2014).</p>
+
+      ${fig('/images/muc5-minh-hoa-pa1.png', 'Khung ảnh minh họa PA1')}
+      ${fig('/images/muc5-minh-hoa-pa2.png', 'Khung ảnh minh họa PA2')}
+      `,
+      `
+      <span class="pg-num">Mục V · Trang 2</span>
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 8. Hai phương án cải thiện</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th style="width:18%">Mục</th>
+              <th style="width:41%">PA1 – Mở lối rẽ và nối thông tuyến</th>
+              <th style="width:41%">PA2 – An toàn nút giao và phân tách</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vấn đề (bằng chứng)</strong></td>
+              <td>Từ cầu Trần Khánh Dư xe đạp không rẽ trái thẳng: O → D2 phải chạy 107,3 m về phía đông rồi quay lại, D2 → O vòng qua hẻm 53/1 (Circuity 1,68 và 1,61, dù ED chỉ 425 m). D1 → O phải vòng 278,6 m do cặp đường một chiều, dài hơn chiều đi 141,5 m (Phần II, Bảng 3). Hoàng Sa đứt khoảng 260 m trong OSM.</td>
+              <td>Hai đầu cầu: nhiều hướng rẽ cắt ngang, thiếu vạch chờ và đảo trú, kẹt xe, người đi phải dắt bộ (quan sát Phần III; PV2, PV3); LTS 3–4 (Bảng 5).</td>
+            </tr>
+            <tr>
+              <td><strong>Nội dung</strong></td>
+              <td>(a) Cho xe đạp rẽ trái thẳng ở hai đầu cầu bằng biển phụ và vạch dẫn. (b) Thí điểm biển phụ cho xe thô sơ trên cặp Nguyễn Bỉnh Khiêm – Đinh Tiên Hoàng. (c) Nối thông đoạn Hoàng Sa bị đứt.</td>
+              <td>(a) Khu vực chờ, vạch dừng và đảo trú cho xe đạp ở hai đầu cầu. (b) Giảm tốc ở vùng tiếp cận bằng vạch sơn, biển cảnh báo. (c) Phân tách đoạn liền kề bằng trụ mềm nếu đủ mặt cắt.</td>
+            </tr>
+            <tr>
+              <td><strong>Tác động (kỳ vọng, chưa đo)</strong></td>
+              <td>Kỳ vọng giảm phần vòng tại các vị trí này, liên quan trực tiếp đến 3 hành trình (O → D2, D2 → O, D1 → O). Mức giảm chưa ước tính; cần đo lại ND bằng OSRM và kiểm tra tại hiện trường sau khi thí điểm.</td>
+              <td>Giảm xung đột cắt ngang và chênh lệch tốc độ, kỳ vọng hạ LTS tại điểm xử lý; ND không đổi. Chưa khẳng định cả hành trình đạt LTS thấp vì còn phụ thuộc nút giao khác.</td>
+            </tr>
+            <tr>
+              <td><strong>Hạn chế, đánh đổi</strong></td>
+              <td>Mục (b) cho xe đạp đi ngược chiều trái quy định hiện hành (LuatVietnam, 2026), cần cơ quan quản lý chấp thuận. Mục (a) rút ngắn đường nhưng thêm xe rẽ trái ở đầu cầu, nên phải làm cùng PA2.</td>
+              <td>Thu hẹp lòng đường cơ giới, người lái xe có thể lo ngại ùn tắc và mất chỗ đỗ (Monsere et al., 2014). Không làm đường đi ngắn hơn; nên thí điểm bằng vạch sơn, trụ mềm trước.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      `
+    ]
+  },
+  {
+    id: 'book-8',
+    code: 'VI',
+    spineTitle: 'VI. Đa tiêu chí',
+    coverTitle: 'VI. So sánh và lựa chọn phương án',
+    subtitle: 'Phân tích đa tiêu chí 5 tiêu chí (Bảng 9) và gắn kết với vùng tiếp cận',
+    category: 'Đa tiêu chí & MaaS',
+    icon: 'tram',
+    accentColor: '#cfc6ad',
+    spineColor: '#7b725b',
+    insideColor: '#2c3a26',
+    pages: [
+      `
+      <span class="pg-num">Mục VI · Trang 1</span>
+      <h3>VI. So sánh và lựa chọn phương án</h3>
+      <p>Nhóm chấm mỗi phương án theo 5 tiêu chí bám đề bài, thang 1–5 (càng cao càng tốt), mỗi tiêu chí quan trọng như nhau (0,20) rồi cộng lại (phân tích đa tiêu chí; Dodgson et al., 2009). Baseline không can thiệp nên được 1 điểm ở bốn tiêu chí cải thiện và 5 điểm ở tiêu chí khả thi.</p>
+
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 9. Chấm điểm hai phương án (in đậm: điểm 1–5)</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Baseline</th>
+              <th>PA1</th>
+              <th>PA2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Giảm đường vòng</strong> — Có làm bớt hành trình đi vòng không?</td>
+              <td><strong>1</strong></td>
+              <td><strong>3</strong> – xử lý 3/6 hành trình đi vòng (O → D2, D2 → O, D1 → O)</td>
+              <td><strong>1</strong> – không đổi quãng đường</td>
+            </tr>
+            <tr>
+              <td><strong>Tính liên tục</strong> — Xử lý được mấy trong 4 chỗ gián đoạn? (hai đầu cầu, cặp đường một chiều, đoạn Hoàng Sa đứt)</td>
+              <td><strong>1</strong></td>
+              <td><strong>4</strong> – xử lý gần hết (3/4)</td>
+              <td><strong>2</strong> – chỉ cải thiện hai đầu cầu (1/4)</td>
+            </tr>
+            <tr>
+              <td><strong>An toàn</strong> — Xử lý xung đột tại nút giao đến đâu?</td>
+              <td><strong>1</strong></td>
+              <td><strong>2</strong> – thêm xe rẽ trái ở đầu cầu</td>
+              <td><strong>4</strong> – xử lý trực tiếp hai nút giao đầu cầu</td>
+            </tr>
+            <tr>
+              <td><strong>Tiếp cận điểm đến</strong> — Bao nhiêu hành trình trong 6 được cải thiện?</td>
+              <td><strong>1</strong></td>
+              <td><strong>3</strong> – khoảng một nửa (3,5/6)</td>
+              <td><strong>4</strong> – 4/6 (O–D2 và O–D3, hai chiều)</td>
+            </tr>
+            <tr>
+              <td><strong>Khả thi, chi phí</strong> — Dễ làm, ít tốn kém đến đâu?</td>
+              <td><strong>5</strong></td>
+              <td><strong>4</strong> – chủ yếu biển, vạch; riêng mục (b) cần chấp thuận</td>
+              <td><strong>3</strong> – cải tạo cục bộ, cần phối hợp nhiều bên</td>
+            </tr>
+            <tr class="row-total">
+              <td><strong>Tổng điểm</strong></td>
+              <td><strong>1,80</strong></td>
+              <td><strong>3,20</strong></td>
+              <td><strong>2,80</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      `,
+      `
+      <span class="pg-num">Mục VI · Trang 2</span>
+      <p>Cách chấm chi tiết (1 = không cải thiện, 5 = cải thiện hoàn toàn) nên đặt ở phụ lục. Mức giảm đường vòng chưa đo nên chỉ chấm theo số hành trình liên quan.</p>
+
+      <h4>Lựa chọn</h4>
+      <p>PA1 nhỉnh hơn nhưng chênh lệch nhỏ (3,20 so với 2,80): hai phương án hòa khi trọng số an toàn gấp đôi và PA2 vượt khi gấp ba. Vì mở rẽ trái ở đầu cầu cần khu vực chờ và giảm tốc, nhóm đề xuất triển khai cả hai tại hai đầu cầu.</p>
+
+      <p><strong>Gắn với vùng tiếp cận (Phần IV):</strong> Kết quả trong/ngoài vùng theo khoảng cách khó đổi nhờ PA1: ở ngưỡng 2.242 m cả ba điểm đã trong vùng, còn D1 ngoài vùng ở 1.529 m ngay cả theo ED (1.604 m). PA2 nhắm vào mắt xích LTS 3–4 là yếu tố quyết định D2 có vào vùng an toàn hay không.</p>
+      `
+    ]
+  },
+  {
+    id: 'book-9',
+    code: 'VII',
+    spineTitle: 'VII. Kết nối MaaS',
+    coverTitle: 'VII. Kết nối với giao thông công cộng (MaaS)',
+    subtitle: 'Ý tưởng bổ trợ cho chặng đầu–cuối với Metro, xe buýt và buýt đường sông (Bảng 11)',
+    category: 'Đa tiêu chí & MaaS',
+    icon: 'metro',
+    accentColor: '#f0dca5',
+    spineColor: '#a68944',
+    insideColor: '#3a5233',
+    pages: [
+      `
+      <span class="pg-num">Mục VII · Trang 1</span>
+      <h3>VII. Kết nối với giao thông công cộng (MaaS)</h3>
+      <p>MaaS là cách gộp nhiều phương thức vào một hành trình (Jittrapirom et al., 2017). Ở hành lang này, vấn đề nằm ở đoạn đầu–cuối: PV4 mong kết hợp xe đạp với Metro, xe buýt và xe buýt đường sông. Ba giải pháp dưới đây là ý tưởng bổ trợ cho PA1 và PA2, chưa được khảo sát.</p>
+
+      <div class="table-wrap">
+        <div class="table-caption">Bảng 11. Ba giải pháp kết nối</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Giải pháp</th>
+              <th>Giải quyết vấn đề gì</th>
+              <th>Dành cho</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bãi đỗ xe đạp có mái tại trạm xe buýt gần cầu Trần Khánh Dư</td>
+              <td>Đạp tới trạm rồi đi xe buýt hoặc Metro mà không phải mang xe</td>
+              <td>Người đạp đi làm, người đạp đường dài</td>
+            </tr>
+            <tr>
+              <td>Điểm xe đạp chia sẻ tại trạm và điểm đến công cộng như Thảo Cầm Viên</td>
+              <td>Đạp đoạn cuối khi không có xe riêng</td>
+              <td>Khách du lịch, người đạp cuối tuần</td>
+            </tr>
+            <tr>
+              <td>Thông tin hành trình đa phương thức hiển thị tuyến xe đạp ít vòng, ít căng thẳng, kèm cảnh báo đầu cầu Trần Khánh Dư và cặp đường một chiều (từ Phần II–IV)</td>
+              <td>Giúp chọn tuyến phù hợp mức chấp nhận rủi ro, tránh đoạn vòng và đoạn LTS cao; không cần xây dựng ứng dụng</td>
+              <td>Mọi người dùng</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      `,
+      `
+      <span class="pg-num">Mục VII · Trang 2</span>
+      <h4>Triển vọng bổ trợ đầu–cuối</h4>
+      <p>Lợi ích dự kiến là rút ngắn đoạn đầu–cuối và giảm lo ngại về an toàn; chưa có số liệu kiểm chứng.</p>
+      `
+    ]
+  }
+];
+
+const CATEGORIES = [
+  ['Kế thừa & Mạng lưới', 'bike', 3],
+  ['Thực địa & LTS', 'walk', 2],
+  ['Vùng tiếp cận & Giải pháp', 'hub', 2],
+  ['Đa tiêu chí & MaaS', 'metro', 2]
+];
+
+const N = BOOKS.length;
+const TL = [-11, 8, -6, 10, -9, 7, -12, 6, -8];
+const KS = {x:120,y:120,z:140,rx:160,ry:160,rz:120,s:170,o:90,open:110};
+const DM = {x:17,y:17,z:20,rx:18,ry:18,rz:15,s:21,o:19,open:20};
+const KEYS = Object.keys(KS);
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const stripHtml = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent || ''; };
+
+const B = BOOKS.map((bk, i) => ({
+  ...bk,
+  i,
+  plainText: norm(bk.code + ' ' + bk.spineTitle + ' ' + bk.coverTitle + ' ' + bk.subtitle + ' ' + bk.category + ' ' + bk.pages.map(stripHtml).join(' ')),
+  tilt: TL[i],
+  seed: Math.sin(i * 91.7) * .5 + .5,
+  p: {}, v: {}, t_: {}, of: 0
+}));
+
+/* Background SVG */
+function star(x,y,r,n,sp,d){
+  const q=[];
+  for(let i=0;i<n*2;i++){
+    const a=i*Math.PI/n-Math.PI/2,rr=i%2?r*.28:r;
+    q.push((rr*Math.cos(a)).toFixed(1)+','+(rr*Math.sin(a)).toFixed(1));
+  }
+  return `<g transform="translate(${x} ${y})"><g class="st" style="animation-delay:${d}s"><path d="M0 ${-r*sp}L${r*.05} 0 0 ${r*sp}-${r*.05} 0Z" fill="url(#gd)" stroke="#6b5230" stroke-width=".6"/><polygon points="${q.join(' ')}" fill="url(#gd)" stroke="#6b5230" stroke-width=".8"/></g></g>`;
+}
+function buildBG(){
+  const P=[['M-20 420C200 380 300 520 520 470S820 330 1020 380','#e0b865','10 8'],['M-20 140C180 200 330 60 520 130S840 230 1020 150','#d9cfa8',''],['M120 640V480Q120 450 150 450H420Q450 450 450 420V300Q450 270 480 270H880Q910 270 910 240V-20','#f1e6c8',''],['M560 580C700 480 860 560 1020 500','#b9a06a','4 8']];
+  const M=[['bike',0,40,0],['bus',1,36,-12],['tram',2,48,-20],['walk',3,52,-8]];
+  const top='M-60 -60H1060V80C980 140 930 60 850 110C770 160 700 80 610 105C520 130 450 70 360 100C270 130 200 90 130 135C80 165 30 150-60 215Z';
+  const bot='M-60 660H1060V545C990 505 920 585 840 565C760 545 700 600 600 585C520 572 450 615 350 590C250 565 190 625 110 580C60 555 20 540-60 505Z';
+  return `<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0dca5"/><stop offset=".5" stop-color="#b8924f"/><stop offset="1" stop-color="#7a5c30"/></linearGradient><filter id="rg" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="4" seed="5"/><feDisplacementMap in="SourceGraphic" scale="55"/></filter><filter id="pl"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="5" seed="8"/><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .22 0 0 0 0 .1 0 0 0 1.2 -.4"/></filter><filter id="pl2"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="2"/><feColorMatrix values="0 0 0 0 .6 0 0 0 0 .75 0 0 0 0 .5 0 0 0 1.1 -.55"/></filter><filter id="bl"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="1000" height="600" filter="url(#pl)" opacity=".5"/><rect width="1000" height="600" filter="url(#pl2)" opacity=".35"/><g filter="url(#rg)"><path d="${top}" fill="#3a2e2b" stroke="#c9a05a" stroke-width="6"/><path d="${bot}" fill="#3a2e2b" stroke="#c9a05a" stroke-width="6"/><path d="M1060 -60V330C1000 360 960 300 930 250 900 200 940 120 1000 80Z" fill="#3a2e2b" stroke="#c9a05a" stroke-width="6"/></g><g filter="url(#bl)" fill="#6a554b" opacity=".6"><ellipse cx="200" cy="40" rx="150" ry="40"/><ellipse cx="760" cy="30" rx="170" ry="40"/><ellipse cx="960" cy="200" rx="50" ry="110"/><ellipse cx="260" cy="590" rx="190" ry="36"/><ellipse cx="800" cy="585" rx="190" ry="36"/></g><g fill="none" stroke-width="3" stroke-linecap="round" opacity=".8">${P.map((p,i)=>`<path id="p${i}" d="${p[0]}" stroke="${p[1]}" stroke-dasharray="${p[2]}"/>`).join('')}</g>${[[150,450],[450,360],[480,270],[910,240],[520,130],[520,470]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="#4a6a41" stroke="#f1e6c8" stroke-opacity=".85" stroke-width="2"/>`).join('')}${[[330,42,22,8,3],[225,150,34,8,1.1],[715,165,32,8,1.1],[905,215,28,8,3],[120,275,26,8,3.4],[270,235,15,4,1.1],[640,225,24,4,1.6],[100,560,28,8,3],[250,585,20,4,1.6],[480,575,30,8,1],[820,585,14,4,1],[935,470,8,8,1]].map((t,i)=>star(...t,i*.5)).join('')}${M.map(m=>`<g opacity=".95"><circle r="17" fill="#f1e6c8"/><g transform="scale(.28) translate(-150,-170)" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">${I[m[0]]}</g><animateMotion dur="${m[2]}s" begin="${m[3]}s" repeatCount="indefinite"><mpath href="#p${m[1]}"/></animateMotion></g>`).join('')}</svg>`;
+}
+$('#bg').innerHTML = buildBG();
+
+/* Stage & 9 Book Elements */
+const stage = $('#stage');
+let W, H, BW, BH, mob, ring, ringL;
+let mx = .5, my = .5, mxp = -9999, myp = -9999;
+let phase = 0, phaseV = 0;
+let mode = 'grid', cat = '', q = '', act = [];
+let hov = -1, activeBook = -1, spreadIdx = 0;
+let drag = null, spin = null, shelf = new Set();
+let T = 0, t0 = performance.now(), last = t0, selR = 0;
+let readerFontSize = 15.5;
+
+B.forEach(b => {
+  const e = document.createElement('div');
+  e.className = 'book';
+  e.innerHTML = `
+    <div class="b3d">
+      <div class="fr">
+        <div class="cv" style="background:${b.accentColor}">
+          <div class="cv-spine" style="background:${b.spineColor}">
+            <span class="cv-code">${b.code}</span>
+            <span class="cv-stitle">${b.spineTitle}</span>
+          </div>
+          <div class="cv-body">
+            <span class="cv-pill">Mục ${b.code}</span>
+            <div class="cv-ico">${ico(b.icon, 9)}</div>
+            <div>
+              <div class="cv-title">${b.spineTitle}</div>
+              <div class="cv-sub">${b.subtitle}</div>
+            </div>
+          </div>
+          <i class="sheen"></i>
+        </div>
+        <div class="inside" style="background:${b.insideColor}"></div>
+      </div>
+      <div class="pg">
+        <small>Mục ${b.code} · ${b.category}</small>
+        <b>${b.coverTitle}</b>
+        <p>${b.subtitle}</p>
+      </div>
+      <div class="bk" style="background:${b.spineColor}"></div>
+      <div class="sp" style="background-color:${b.spineColor}"></div>
+      <div class="fe"></div>
+      <div class="tp"></div>
+      <div class="bt"></div>
+    </div>`;
+  const sh = document.createElement('div');
+  sh.className = 'sh';
+  sh.style.zIndex = 1;
+  stage.appendChild(sh);
+  b.el = e;
+  b.sh = sh;
+  b.sheen = e.querySelector('.sheen');
+  e.dataset.i = b.i;
+  stage.appendChild(e);
+});
+
+function layoutSize(){
+  W = innerWidth;
+  H = innerHeight;
+  mob = W < 760;
+  BW = mob ? Math.min(.27 * W, 128) : Math.min(200, Math.max(132, .122 * W));
+  BH = BW * 1.34;
+  const r = document.documentElement.style;
+  r.setProperty('--w', BW + 'px');
+  r.setProperty('--h', BH + 'px');
+  r.setProperty('--d', BW * .1 + 'px');
+  const a = (mob ? .48 : .42) * W, b = (mob ? .40 : .42) * H;
+  ring = [];
+  let L = 0, px, py;
+  for(let i = 0; i <= 720; i++){
+    const t = i / 720 * 6.2832, c = Math.cos(t), s = Math.sin(t);
+    const x = W / 2 + a * Math.sign(c) * Math.abs(c) ** .5;
+    const y = .54 * H + b * Math.sign(s) * Math.abs(s) ** .5;
+    if(i) L += Math.hypot(x - px, y - py);
+    ring.push([x, y, L]);
+    px = x; py = y;
+  }
+  ringL = L;
+}
+function pt(u){
+  u = ((u % 1) + 1) % 1;
+  const tl = u * ringL;
+  let lo = 0, hi = 720;
+  while(hi - lo > 1){
+    const m = (lo + hi) >> 1;
+    ring[m][2] <= tl ? lo = m : hi = m;
+  }
+  const A = ring[lo], C = ring[lo + 1], f = (tl - A[2]) / ((C[2] - A[2]) || 1);
+  return [A[0] + (C[0] - A[0]) * f, A[1] + (C[1] - A[1]) * f];
+}
+addEventListener('resize', layoutSize);
+layoutSize();
+
+B.forEach(b => {
+  b.p = {x: W/2, y: H/2, z: 0, rx: 0, ry: 0, rz: b.tilt, s: .18, o: 0, open: 0};
+  KEYS.forEach(k => b.v[k] = 0);
+});
+
+/* Filter chips */
+function refresh(){
+  act = [];
+  B.forEach(b => {
+    b.on = (!cat || b.category === cat) && (!q || b.plainText.includes(q));
+    b.k = b.on ? act.length : -1;
+    if(b.on) act.push(b.i);
+  });
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.c === cat));
+}
+CATEGORIES.forEach(([c, k, count]) => {
+  const e = document.createElement('button');
+  e.className = 'chip';
+  e.dataset.c = c;
+  e.innerHTML = `<span class="ci">${ico(k)}</span>${c} (${count})`;
+  e.onclick = () => { cat = cat === c ? '' : c; refresh(); };
+  $('#chips').appendChild(e);
+});
+refresh();
+
+/* Toast */
+let tt;
+const toast = s => {
+  const e = $('#toast');
+  e.textContent = s;
+  e.classList.add('on');
+  clearTimeout(tt);
+  tt = setTimeout(() => e.classList.remove('on'), 1900);
+};
+
+/* Mode switch (Grid 9 books vs Orbit) */
+function setMode(m){
+  if(m === mode) return;
+  mode = m;
+  document.body.classList.toggle('grid', m === 'grid');
+  $('#ctal').textContent = m === 'grid' ? 'Xem Quỹ đạo 3D' : 'Sắp xếp thành Kệ 9 cuốn';
+  $('#so').classList.toggle('on', m === 'orbit');
+  $('#sg').classList.toggle('on', m === 'grid');
+  B.forEach(b => { b.v.rz += (Math.random() * 2 - 1) * 180; b.v.z += Math.random() * 260 - 40; });
+}
+$('#cta').onclick = () => setMode(mode === 'grid' ? 'orbit' : 'grid');
+$('#so').onclick = () => setMode('orbit');
+$('#sg').onclick = () => setMode('grid');
+
+/* Mini book flip in headline */
+const mf = [$('#fa'), $('#fb')];
+let ms = 0, mc = 0;
+const MI = [['bike','#e6c98a'],['walk','#b5c79a'],['hub','#e9dfbe'],['metro','#c99a76']];
+const setMini = (e, i) => { e.style.background = MI[i][1]; e.innerHTML = ico(MI[i][0], 12); };
+setMini(mf[0], 0);
+setInterval(() => { mc = (mc + 1) % 4; setMini(mf[1 - ms], mc); ms ^= 1; $('#mi').classList.toggle('f', !!ms); }, 2600);
+$('#mini').onclick = () => {
+  B.forEach(b => {
+    b.tilt = Math.random() * 24 - 12;
+    b.v.rz += Math.random() * 420 - 210;
+    b.v.z += Math.random() * 380;
+  });
+  toast('Đã xáo trộn góc nghiêng 9 cuốn sách');
+};
+
+/* Search */
+const qi = $('#q'), res = $('#res');
+let hits = [];
+function showRes(){
+  const raw = qi.value.trim();
+  const v = norm(raw);
+  hits = B.filter(b => v && b.plainText.includes(v));
+  selR = 0;
+  if(!v || document.activeElement !== qi){ res.classList.remove('on'); return; }
+  const hl = s => {
+    const n = norm(s), i = n.indexOf(v);
+    return i < 0 ? s : s.slice(0, i) + '<mark>' + s.slice(i, i + v.length) + '</mark>' + s.slice(i + v.length);
+  };
+  res.innerHTML = hits.length
+    ? hits.slice(0, 9).map((b, k) => `<a data-i="${b.i}" class="${k ? '' : 'sel'}"><i class="th" style="background:${b.accentColor}">${b.code}</i><div><b>${hl(b.coverTitle)}</b><span>${hl(b.category)}</span></div></a>`).join('')
+    : `<div class="em">Không tìm thấy mục nào khớp với “${raw.replace(/</g,'')}”…</div>`;
+  res.classList.add('on');
+}
+qi.oninput = () => { q = norm(qi.value.trim()); refresh(); showRes(); };
+qi.onfocus = showRes;
+qi.onblur = () => setTimeout(() => res.classList.remove('on'), 160);
+res.onmousedown = e => {
+  const a = e.target.closest('a');
+  if(a){ openReader(+a.dataset.i); qi.blur(); }
+};
+const selUpd = () => res.querySelectorAll('a').forEach((a, k) => a.classList.toggle('sel', k === selR));
+qi.onkeydown = e => {
+  const n = Math.min(9, hits.length);
+  if(e.key === 'ArrowDown'){ e.preventDefault(); selR = (selR + 1) % Math.max(n, 1); selUpd(); }
+  else if(e.key === 'ArrowUp'){ e.preventDefault(); selR = (selR + n - 1) % Math.max(n, 1); selUpd(); }
+  else if(e.key === 'Enter' && hits[selR]){ openReader(hits[selR].i); qi.blur(); }
+  else if(e.key === 'Escape'){ qi.blur(); }
+  e.stopPropagation();
+};
+
+/* Saved shelf dropdown */
+function renderDrop(){
+  $('#drop').innerHTML = shelf.size
+    ? [...shelf].map(i => `<button class="drop-item" data-i="${i}"><i class="th" style="background:${B[i].accentColor}">${B[i].code}</i><div><b>${B[i].spineTitle}</b><span>${B[i].category}</span></div></button>`).join('')
+    : '<p>Chưa lưu cuốn sách nào. Hãy mở sách và bấm “Lưu sách”.</p>';
+}
+renderDrop();
+$('#shelfBtn').onclick = e => { e.stopPropagation(); $('#drop').classList.toggle('on'); };
+$('#drop').onclick = e => {
+  const item = e.target.closest('.drop-item');
+  if(item){ openReader(+item.dataset.i); $('#drop').classList.remove('on'); }
+};
+addEventListener('click', e => { if(!e.target.closest('.shelfw')) $('#drop').classList.remove('on'); });
+
+function toggleSave(idx){
+  if(idx < 0) return;
+  if(shelf.has(idx)){
+    shelf.delete(idx);
+    toast(`Đã bỏ lưu ${B[idx].spineTitle}`);
+  } else {
+    shelf.add(idx);
+    toast(`Đã lưu ${B[idx].spineTitle}`);
+  }
+  $('#cnt').textContent = shelf.size;
+  $('#cnt').classList.remove('bump');
+  void $('#cnt').offsetWidth;
+  $('#cnt').classList.add('bump');
+  renderDrop();
+  updateModalSaveBtn();
+}
+
+/* Open Book Reading Modal */
+const modalBackdrop = $('#modalBackdrop');
+const bmPageLeft = $('#bmPageLeft');
+const bmPageRight = $('#bmPageRight');
+const bmSpread = $('#bmSpread');
+
+function isMobileReader(){ return innerWidth < 900; }
+
+function updateModalSaveBtn(){
+  if(activeBook < 0) return;
+  const saved = shelf.has(activeBook);
+  $('#bmSave').textContent = saved ? 'Đã lưu ✓' : 'Lưu sách';
+  $('#bmSave').classList.toggle('saved', saved);
+}
+
+function renderModalPages(){
+  if(activeBook < 0) return;
+  const b = B[activeBook];
+  const pages = b.pages;
+  const single = isMobileReader();
+  const stepSize = single ? 1 : 2;
+  const maxStart = Math.max(0, pages.length - (single ? 1 : 2));
+  if(spreadIdx > maxStart) spreadIdx = maxStart;
+
+  if(single){
+    bmSpread.classList.add('single-col');
+    bmPageLeft.innerHTML = pages[spreadIdx] || '';
+    bmPageRight.innerHTML = '';
+    $('#bmPageIdx').textContent = `Trang ${spreadIdx + 1} / ${pages.length}`;
+  } else {
+    bmSpread.classList.remove('single-col');
+    bmPageLeft.innerHTML = pages[spreadIdx] || '';
+    bmPageRight.innerHTML = pages[spreadIdx + 1] || '<span class="pg-num">Hết tập</span><p style="color:#64748b">Bấm “Sách tiếp theo →” để đọc liền mạch phần kế tiếp của báo cáo.</p>';
+    const endPage = Math.min(pages.length, spreadIdx + 2);
+    $('#bmPageIdx').textContent = `Trang ${spreadIdx + 1}–${endPage} / ${pages.length}`;
+  }
+
+  bmPageLeft.scrollTop = 0;
+  bmPageRight.scrollTop = 0;
+
+  $('#bmPrevPage').disabled = spreadIdx <= 0;
+  $('#bmNextPage').disabled = spreadIdx + stepSize >= pages.length;
+  $('#bmPrevBook').disabled = activeBook <= 0;
+  $('#bmNextBook').disabled = activeBook >= B.length - 1;
+  $('#bmBookIdx').textContent = `Sách ${activeBook + 1} / ${B.length}`;
+}
+
+function openReader(i){
+  if(i < 0 || i >= B.length) return;
+  activeBook = i;
+  spreadIdx = 0;
+  const b = B[i];
+  document.body.classList.add('reading');
+  $('#bmCode').textContent = `Mục ${b.code}`;
+  $('#bmCat').textContent = b.category;
+  $('#bmTitle').textContent = b.coverTitle;
+  updateModalSaveBtn();
+  renderModalPages();
+  modalBackdrop.classList.add('open');
+  modalBackdrop.setAttribute('aria-hidden', 'false');
+  tip.classList.remove('on');
+}
+
+function closeReader(){
+  activeBook = -1;
+  document.body.classList.remove('reading');
+  modalBackdrop.classList.remove('open');
+  modalBackdrop.setAttribute('aria-hidden', 'true');
+}
+
+function stepPage(dir){
+  if(activeBook < 0) return;
+  const single = isMobileReader();
+  const stepSize = single ? 1 : 2;
+  const next = spreadIdx + dir * stepSize;
+  const maxStart = Math.max(0, B[activeBook].pages.length - stepSize);
+  if(next < 0 || next > maxStart) return;
+  spreadIdx = next;
+  renderModalPages();
+}
+
+function stepBook(dir){
+  if(activeBook < 0) return;
+  const next = activeBook + dir;
+  if(next >= 0 && next < B.length) openReader(next);
+}
+
+$('#bmClose').onclick = closeReader;
+modalBackdrop.onclick = e => { if(e.target === modalBackdrop) closeReader(); };
+$('#bmSave').onclick = () => toggleSave(activeBook);
+$('#bmPrevBook').onclick = () => stepBook(-1);
+$('#bmNextBook').onclick = () => stepBook(1);
+$('#bmPrevPage').onclick = () => stepPage(-1);
+$('#bmNextPage').onclick = () => stepPage(1);
+
+$('#bmFontDown').onclick = () => {
+  readerFontSize = Math.max(13, readerFontSize - 1);
+  document.documentElement.style.setProperty('--reader-fs', readerFontSize + 'px');
+};
+$('#bmFontUp').onclick = () => {
+  readerFontSize = Math.min(21, readerFontSize + 1);
+  document.documentElement.style.setProperty('--reader-fs', readerFontSize + 'px');
+};
+
+addEventListener('resize', () => { if(activeBook >= 0) renderModalPages(); });
+addEventListener('keydown', e => {
+  if(e.key === '/' && document.activeElement !== qi && activeBook < 0){
+    e.preventDefault();
+    qi.focus();
+  } else if(e.key === 'Escape' && activeBook >= 0){
+    closeReader();
+  } else if(activeBook >= 0 && e.key === 'ArrowLeft'){
+    if(spreadIdx > 0) stepPage(-1);
+    else stepBook(-1);
+  } else if(activeBook >= 0 && e.key === 'ArrowRight'){
+    const stepSize = isMobileReader() ? 1 : 2;
+    if(spreadIdx + stepSize < B[activeBook].pages.length) stepPage(1);
+    else stepBook(1);
+  }
+});
+
+/* Pointer interactions on 3D books */
+const tip = $('#tip');
+addEventListener('pointermove', e => {
+  mx = e.clientX / W; my = e.clientY / H;
+  mxp = e.clientX; myp = e.clientY;
+  if(activeBook >= 0){ tip.classList.remove('on'); return; }
+  if(drag){
+    const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+    drag.vx = drag.vx * .5 + dx * .5;
+    drag.vy = drag.vy * .5 + dy * .5;
+    drag.lx = e.clientX; drag.ly = e.clientY;
+    drag.moved += Math.abs(dx) + Math.abs(dy);
+    return;
+  }
+  if(spin){
+    const dx = e.clientX - spin.lx;
+    spin.lx = e.clientX;
+    phase -= dx * .003;
+    phaseV = -dx * .0012;
+    return;
+  }
+  const bk = e.target.closest && e.target.closest('.book');
+  const nextHov = bk ? +bk.dataset.i : -1;
+  if(hov !== nextHov){
+    if(hov >= 0) B[hov].el.classList.remove('is-hov');
+    hov = (nextHov >= 0 && B[nextHov].on) ? nextHov : -1;
+    if(hov >= 0) B[hov].el.classList.add('is-hov');
+  }
+  if(hov >= 0){
+    const b = B[hov];
+    tip.innerHTML = `<strong>Mục ${b.code}</strong>${b.coverTitle}`;
+    tip.classList.add('on');
+    const tx = Math.min(W - 350, e.clientX + 16);
+    const ty = Math.min(H - 80, e.clientY + 18);
+    tip.style.transform = `translate(${Math.max(12, tx)}px,${Math.max(12, ty)}px)`;
+  } else {
+    tip.classList.remove('on');
+  }
+});
+
+stage.addEventListener('pointerdown', e => {
+  if(activeBook >= 0) return;
+  const bk = e.target.closest('.book');
+  stage.setPointerCapture?.(e.pointerId);
+  if(!bk){
+    if(mode === 'orbit') spin = {lx: e.clientX};
+    return;
+  }
+  const i = +bk.dataset.i;
+  if(!B[i].on) return;
+  drag = {i, ox: B[i].p.x - e.clientX, oy: B[i].p.y - e.clientY, lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, moved: 0};
+  bk.classList.add('dr');
+  tip.classList.remove('on');
+});
+
+addEventListener('pointerup', () => {
+  spin = null;
+  if(!drag) return;
+  const d = drag, b = B[d.i];
+  drag = null;
+  b.el.classList.remove('dr');
+  if(d.moved < 8){ openReader(d.i); return; }
+  b.v.x = d.vx * 55;
+  b.v.y = d.vy * 55;
+  toast('Đang quay về vị trí trên kệ...');
+});
+
+addEventListener('wheel', e => {
+  if(activeBook < 0 && mode === 'orbit') phaseV += e.deltaY * .00009;
+}, {passive: true});
+
+/* Target coordinates calculation for 9 books */
+function targets(b){
+  const i = b.i, P = b.p, t = b.t_, d = .6 + b.seed * .8, on = b.on;
+  const n = Math.max(act.length, 1), k = on ? b.k : i * n / N;
+  const [rx0, ry0] = pt(phase / 6.2832 + (k / n));
+  let x = rx0 + (mx - .5) * -32 * d;
+  let y = ry0 + (my - .5) * -22 * d + Math.sin(T * .7 + i * 1.7) * 4;
+  let s = 1;
+  const dx = Math.abs(rx0 - W / 2) / (.22 * W);
+  if(dx < 1 && ry0 < H * .5){
+    const f = 1 - dx, g = f * f * (3 - 2 * f);
+    y -= g * (.17 * H + .32 * BH);
+    s *= 1 - .22 * g;
+  }
+  const ddx = x - mxp, ddy = y - myp, dist = Math.hypot(ddx, ddy), rr = 1.15 * BW;
+  if(mode === 'orbit' && dist < rr && dist > 1 && mxp > 0){
+    const pu = (1 - dist / rr) * .3 * BW;
+    x += ddx / dist * pu;
+    y += ddy / dist * pu;
+  }
+  b.hx = x; b.hy = y;
+
+  let z = 0, rx = (my - .5) * -14, ry = (mx - .5) * 18, rz = b.tilt + Math.sin(T * .5 + i) * 2.0, o = 1, op = 0;
+
+  if(mode === 'grid' && on){
+    /* Clean non-overlapping 9-book shelf layout: 5+4 on desktop/laptop, 3x3 on mobile */
+    const cols = mob ? 3 : 5;
+    const rows = Math.ceil(act.length / cols);
+    const topSafe = mob ? 235 : Math.max(295, H * .38);
+    const botSafe = mob ? H - 68 : H - 64;
+    const availH = Math.max(220, botSafe - topSafe);
+    const availW = W - (mob ? 28 : 96);
+    const gsByH = (availH / rows) / (BH * 1.12);
+    const gsByW = (availW / Math.min(cols, act.length)) / (BW * 1.18);
+    const gs = Math.max(.46, Math.min(mob ? .76 : .88, gsByH, gsByW));
+    const row = Math.floor(b.k / cols);
+    const inRow = Math.min(cols, act.length - row * cols);
+    const cw = BW * gs * 1.16;
+    const ch = BH * gs * 1.10;
+    const centerY = topSafe + availH * .5;
+    x = W / 2 + (b.k % cols - (inRow - 1) / 2) * cw + (mx - .5) * -10 * d;
+    y = centerY + (row - (rows - 1) / 2) * ch + (my - .5) * -8 * d;
+    s = gs;
+    rz = b.tilt * .18;
+    ry *= .45;
+  }
+
+  if(!on){ y = H + 1.2 * BH; rz = b.tilt + (i % 2 ? 25 : -25); o = 0; s *= .8; }
+  if(T < .2 + i * .05){ x = W / 2; y = H / 2; s = .18; o = 0; }
+  if(i === hov && on && activeBook < 0 && !drag){ z = 65; s *= 1.09; rz = 0; op = .1; }
+  if(activeBook >= 0){ o = .12; z = -120; }
+  if(drag && drag.i === i){
+    P.x = mxp + drag.ox; P.y = myp + drag.oy;
+    b.v.x = b.v.y = 0;
+    x = P.x; y = P.y; z = 110; s = 1.06;
+    rz = b.tilt + drag.vx * 2.0; ry = drag.vx * 2.5; rx = -drag.vy * 2.5; o = 1;
+  }
+  t.x = x; t.y = y; t.z = z; t.rx = rx; t.ry = ry; t.rz = rz; t.s = s; t.o = o; t.open = op;
+}
+
+/* Animation loop */
+function frame(now){
+  const dt = Math.min(.033, (now - last) / 1000);
+  last = now;
+  T = (now - t0) / 1000;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches && mode === 'orbit' && activeBook < 0 && !spin){
+    phase += .03 * dt;
+  }
+  phase += phaseV * dt * 180;
+  phaseV *= Math.pow(.93, dt * 60);
+  if(drag){
+    drag.vx *= Math.pow(.92, dt * 60);
+    drag.vy *= Math.pow(.92, dt * 60);
+  }
+  B.forEach(b => targets(b));
+  const h = dt / 4;
+  B.forEach(b => {
+    for(let s = 0; s < 4; s++){
+      for(const k of KEYS){
+        const p = b.p, v = b.v, tg = b.t_;
+        v[k] += (KS[k] * (tg[k] - p[k]) - DM[k] * v[k]) * h;
+        p[k] += v[k] * h;
+      }
+    }
+  });
+  B.forEach(b => {
+    const p = b.p, e = b.el, o = Math.max(0, Math.min(1, p.o));
+    e.style.transform = `translate3d(${p.x - BW / 2}px,${p.y - BH / 2}px,${p.z}px) rotateZ(${p.rz}deg) rotateX(${p.rx}deg) rotateY(${p.ry}deg) scale(${Math.max(.01, p.s)})`;
+    e.style.opacity = o;
+    e.style.pointerEvents = (o < .3 || !b.on || activeBook >= 0) ? 'none' : 'auto';
+    e.style.zIndex = Math.round(600 + p.z + p.y * .02 + (b.i === hov ? 120 : 0));
+    e.style.setProperty('--open', Math.max(0, p.open));
+    b.sheen.style.setProperty('--gx', ((mx - .5) * 90) + '%');
+    const lift = Math.max(0, p.z);
+    b.sh.style.transform = `translate(${p.x - BW / 2 + lift * .25}px,${p.y + BH * p.s * .46 + lift * .45}px) scale(${p.s * (1 + lift / 400)})`;
+    b.sh.style.opacity = o * Math.max(0, .85 - lift / 220);
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
