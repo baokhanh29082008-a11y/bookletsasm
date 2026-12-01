@@ -309,22 +309,72 @@ body.reading .hints,body.reading .seg{opacity:0;pointer-events:none}
   background:#EFE7D3!important;font-weight:700;border-top:2px solid #C6B799;
 }
 
-/* Figures / Image Placeholders */
+/* Figures & Lightbox */
 .report-fig{
-  margin:1em 0 1.25em;border:1.5px dashed #BFA980;border-radius:10px;
-  background:#F7F2E6;padding:12px;
+  margin:1em 0 1.25em;border:1px solid #DFD5C0;border-radius:10px;
+  background:#F7F2E6;padding:10px;
 }
-.fig-placeholder{
-  min-height:116px;border-radius:7px;background:linear-gradient(135deg,#EDE5D2 0%,#F5EFE2 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  padding:14px;text-align:center;color:#57534E;position:relative;overflow:hidden;
+.fig-single{
+  border-radius:7px;overflow:hidden;background:#FFFFFF;
+  border:1px solid #EAE1CE;
 }
-.fig-placeholder img{max-width:100%;border-radius:6px;display:block}
-.fig-placeholder svg{width:28px;height:28px;opacity:.6;color:#4a6a41}
-.fig-path{font:600 11.5px 'Be Vietnam Pro',monospace;color:#3f5c37;background:rgba(74,106,65,.12);padding:2px 8px;border-radius:5px}
+.fig-single img{
+  width:100%;height:auto;max-height:420px;object-fit:contain;
+  display:block;cursor:zoom-in;transition:transform .2s ease;
+}
+.fig-single img:hover{transform:scale(1.01)}
+.fig-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+.fig-tile{
+  position:relative;border-radius:7px;overflow:hidden;background:#FFFFFF;
+  border:1px solid #EAE1CE;display:flex;flex-direction:column;
+}
+.fig-tile img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
+  cursor:zoom-in;transition:transform .22s ease;
+}
+.fig-tile:last-child:nth-child(odd){grid-column:1 / -1}
+.fig-tile:last-child:nth-child(odd) img{
+  aspect-ratio:auto;max-height:280px;object-fit:contain;background:#FFFFFF;
+}
+.fig-tile img:hover{transform:scale(1.02)}
+.fig-tag{
+  display:block;padding:5px 8px;font-size:11.5px;font-weight:600;
+  color:#334155;background:#F9F6EE;border-top:1px solid #EAE1CE;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 .report-fig figcaption{
   margin-top:9px;font-size:.87em;line-height:1.48;color:#475569;font-style:italic;
 }
+@media(max-width:540px){
+  .fig-grid{grid-template-columns:1fr}
+  .fig-tile:last-child:nth-child(odd){grid-column:auto}
+  .fig-tile img,.fig-tile:last-child:nth-child(odd) img{aspect-ratio:auto;max-height:260px;object-fit:contain}
+}
+
+/* Lightbox modal */
+.lightbox{
+  position:fixed;inset:0;z-index:85;
+  background:rgba(12,18,11,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{
+  max-width:92vw;max-height:80vh;width:auto;height:auto;object-fit:contain;
+  border-radius:10px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+.lb-cap{
+  max-width:min(90vw,780px);text-align:center;color:#F1E6C8;
+  font-size:13.5px;line-height:1.45;
+}
+.lb-close{
+  position:fixed;top:16px;right:20px;width:40px;height:40px;border-radius:99px;
+  background:rgba(255,255,255,.14);color:#fff;font-size:18px;font-weight:700;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);
+}
+.lb-close:hover{background:rgba(255,255,255,.26)}
 
 /* Footer navigation */
 .bm-foot{
@@ -442,6 +492,11 @@ body.reading .hints,body.reading .seg{opacity:0;pointer-events:none}
 
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Đóng ảnh (ESC)">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -459,17 +514,22 @@ const I = {
 };
 const ico = (k, w = 10) => `<svg viewBox="50 70 200 200" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 
-const fig = (src, caption) => `
-<figure class="report-fig">
-  <div class="fig-placeholder">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/>
-    </svg>
-    <span class="fig-path">src="${src}"</span>
-    <span style="font-size:12px">Khung ảnh chờ thay thế — đặt ảnh vào <code>${src}</code></span>
-  </div>
-  <figcaption>${caption}</figcaption>
-</figure>`;
+const escAttr = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const fig = (items, caption) => {
+  const list = Array.isArray(items) ? items : [items];
+  const normItem = raw => typeof raw === 'string' ? { src: raw, alt: caption } : raw;
+  const body = list.length === 1
+    ? (() => {
+        const it = normItem(list[0]);
+        return `<div class="fig-single"><img src="${it.src}" alt="${escAttr(it.alt || caption)}" data-cap="${escAttr(caption)}" loading="lazy" decoding="async"></div>`;
+      })()
+    : `<div class="fig-grid">${list.map(raw => {
+        const it = normItem(raw);
+        const cap = it.label ? `${caption} — ${it.label}` : caption;
+        return `<div class="fig-tile"><img src="${it.src}" alt="${escAttr(it.alt || cap)}" data-cap="${escAttr(cap)}" loading="lazy" decoding="async">${it.label ? `<span class="fig-tag">${it.label}</span>` : ''}</div>`;
+      }).join('')}</div>`;
+  return `<figure class="report-fig">${body}<figcaption>${caption}</figcaption></figure>`;
+};
 
 /* 9 Books — 100% Verbatim Content from Report (Mục I -> VII) */
 const BOOKS = [
@@ -592,7 +652,7 @@ const BOOKS = [
         </table>
       </div>
 
-      ${fig('/images/hinh-1-osrm-od.png', 'Hình 1. O, ba D và sáu tuyến xe đạp (OSRM của FOSSGIS, hồ sơ xe đạp, dữ liệu OpenStreetMap, truy xuất 29/11/2026)')}
+      ${fig({ src: 'images/hinh-01.png', alt: 'Bản đồ OSRM sáu tuyến xe đạp từ điểm O đến D1, D2, D3 và chi tiết đi vòng tại hai đầu cầu Trần Khánh Dư' }, 'Hình 1. O, ba D và sáu tuyến xe đạp (OSRM của FOSSGIS, hồ sơ xe đạp, dữ liệu OpenStreetMap, truy xuất 29/11/2026)')}
 
       <h4>3. Cách tính</h4>
       <ul>
@@ -715,13 +775,16 @@ const BOOKS = [
       `
       <span class="pg-num">Mục II (Phần 2) · Trang 3 · Hình ảnh minh họa</span>
       <h4>HÌNH ẢNH MINH HỌA MỤC II:</h4>
-      ${fig('/images/muc2-hinh-1-cau-tkd.jpg', 'Khung ảnh 1: O–D2 Cầu Trần Khánh Dư (đường một chiều tại O–D1 và hạn chế rẽ tại O–D2)')}
-      ${fig('/images/muc2-hinh-2-bien-p102.jpg', 'Khung ảnh 2: Biển Cấm đi ngược chiều (P.102) đặt ngay trên trục Nguyễn Bỉnh Khiêm dọc hàng rào Thảo Cầm Viên (D1) xác nhận thực tế chiều D1 → O không thể chạy thẳng ngược tuyến mà bắt buộc phải rẽ vòng qua hành lang Lê Duẩn – Đinh Tiên Hoàng')}
+      ${fig({ src: 'images/hinh-02.png', alt: 'Ảnh Google Street View cầu Trần Khánh Dư kết nối Hoàng Sa và Trường Sa (tuyến O–D2)' }, 'Khung ảnh 1: O–D2 Cầu Trần Khánh Dư (đường một chiều tại O–D1 và hạn chế rẽ tại O–D2)')}
+      ${fig({ src: 'images/hinh-03.png', alt: 'Biển cấm đi ngược chiều P.102 và bảng đường cấm lưu thông dọc hàng rào Thảo Cầm Viên trên trục Nguyễn Bỉnh Khiêm' }, 'Khung ảnh 2: Biển Cấm đi ngược chiều (P.102) đặt ngay trên trục Nguyễn Bỉnh Khiêm dọc hàng rào Thảo Cầm Viên (D1) xác nhận thực tế chiều D1 → O không thể chạy thẳng ngược tuyến mà bắt buộc phải rẽ vòng qua hành lang Lê Duẩn – Đinh Tiên Hoàng')}
       `,
       `
       <span class="pg-num">Mục II (Phần 2) · Trang 4 · Hình ảnh minh họa</span>
-      ${fig('/images/muc2-hinh-3-phan-dinh-phung.jpg', 'Khung ảnh 3: Hệ thống biển báo phân luồng trên trục Phan Đình Phùng – Cầu Kiệu (nút tiếp cận Quan Âm Tu Viện) minh họa các ràng buộc cấm rẽ/hạn chế chuyển hướng tại đầu cầu, khiến quỹ đạo O–D2 phát sinh đoạn vòng do nút giao chứ không phải do lệch chiều đường một chiều như O–D1.')}
-      ${fig('/images/muc2-hinh-4-da-cau-kieu.jpg', 'Khung ảnh 4: Lối đi dưới dạ cầu Kiệu giúp tuyến chạy liền trên Hoàng Sa')}
+      ${fig({ src: 'images/hinh-04.png', alt: 'Biển báo phân luồng tổ chức giao thông trên đường Phan Đình Phùng hướng ra cầu Kiệu' }, 'Khung ảnh 3: Hệ thống biển báo phân luồng trên trục Phan Đình Phùng – Cầu Kiệu (nút tiếp cận Quan Âm Tu Viện) minh họa các ràng buộc cấm rẽ/hạn chế chuyển hướng tại đầu cầu, khiến quỹ đạo O–D2 phát sinh đoạn vòng do nút giao chứ không phải do lệch chiều đường một chiều như O–D1.')}
+      ${fig([
+        { src: 'images/hinh-05.png', alt: 'Ảnh Google Street View nút giao đường Hai Bà Trưng dẫn lên cầu Kiệu', label: 'Nút tiếp cận Cầu Kiệu (Hai Bà Trưng)' },
+        { src: 'images/hinh-06.png', alt: 'Ảnh Google Street View lối đi dưới dạ cầu Kiệu qua hẻm 478 Hai Bà Trưng nối liền trục Hoàng Sa', label: 'Lối đi dưới dạ cầu Kiệu (hẻm 478)' }
+      ], 'Khung ảnh 4: Lối đi dưới dạ cầu Kiệu giúp tuyến chạy liền trên Hoàng Sa')}
       `
     ]
   },
@@ -752,11 +815,17 @@ const BOOKS = [
       <ul>
         <li><strong>Thuận lợi:</strong> Nhiều đoạn dọc trục có mặt đường nhựa bằng phẳng, không gian ven kênh thoáng và có cây xanh bóng mát. Trên một số đoạn thẳng ít giao cắt, đường một chiều giúp người đi đúng chiều không gặp dòng xe đối đầu.</li>
       </ul>
-      ${fig('/images/muc3-thuan-loi-ven-kenh.jpg', 'Hiện trạng thuận lợi ven kênh')}
+      ${fig([
+        { src: 'images/hinh-07.png', alt: 'Đoạn đường ven kênh Hoàng Sa – Trường Sa mặt nhựa phẳng, nhiều cây xanh bóng mát', label: 'Mặt đường phẳng, cây xanh ven kênh' },
+        { src: 'images/hinh-08.png', alt: 'Đoạn đường một chiều ven kênh ít giao cắt, thông thoáng qua gầm cầu', label: 'Đoạn thẳng một chiều ít đối đầu' }
+      ], 'Hiện trạng thuận lợi ven kênh')}
       <ul>
         <li><strong>Bất cập:</strong> Tuyến chưa có làn riêng cho xe đạp; xe đạp đi chung làn hỗn hợp với xe máy và ô tô. Phương tiện đỗ dọc lề trước nhà dân, hàng quán chắn lối và buộc xe đạp đánh lái ra giữa lòng đường. Tại nút giao và đầu cầu có nhiều hướng rẽ cắt ngang, thiếu vạch chờ và đảo trú an toàn cho xe đạp, lối lên xuống cầu chưa thuận tiện.</li>
       </ul>
-      ${fig('/images/muc3-bat-cap-nut-giao.jpg', 'Hiện trạng bất cập — đi chung làn, xe đỗ lấn lề, nút giao')}
+      ${fig([
+        { src: 'images/hinh-09.png', alt: 'Xe ô tô và xe máy lưu thông dày đặc lấn sát lề đường ven kênh khiến xe đạp thiếu khoảng trống', label: 'Đi chung làn, thiếu khoảng trống lề' },
+        { src: 'images/hinh-10.png', alt: 'Góc nhìn người đi xe đạp kẹt giữa dòng xe máy và ô tô chờ đèn tại nút giao đầu cầu', label: 'Ùn ứ tại nút giao đầu cầu' }
+      ], 'Hiện trạng bất cập — đi chung làn, xe đỗ lấn lề, nút giao')}
       `,
       `
       <span class="pg-num">Mục III (Phần 1) · Trang 2</span>
@@ -791,7 +860,10 @@ const BOOKS = [
         </table>
       </div>
 
-      ${fig('/images/muc3-phong-van-thuc-dia.jpg', 'Ghi nhận phỏng vấn thực địa')}
+      ${fig([
+        { src: 'images/hinh-11.png', alt: 'Phỏng vấn thực địa người đi xe đạp lớn tuổi thường xuyên di chuyển trên hành lang Hoàng Sa – Trường Sa', label: 'Phỏng vấn người đạp xe (1)' },
+        { src: 'images/hinh-12.png', alt: 'Phỏng vấn thực địa người đạp xe trên tuyến về cảm nhận an toàn và nhu cầu làn riêng', label: 'Phỏng vấn người đạp xe (2)' }
+      ], 'Ghi nhận phỏng vấn thực địa')}
 
       <p>Bốn câu trả lời không giống nhau. PV1 cho rằng không có bất cập gì. PV2 cũng nói đã quen, nhưng thực tế phải dắt bộ ở giao lộ và nhường xe cơ giới, nghĩa là hành vi cho thấy căng thẳng dù lời nói là “đã quen”. PV3 thấy không an toàn và gặp kẹt xe liên tục ở nút giao và cầu. PV4 không nêu bất an về an toàn nhưng cho rằng đường kết nối ít và hẹp, và phải đi nhiều vòng. Hai người (PV2, PV3) mong có làn riêng; PV2 chấp nhận đi vòng để an toàn hơn, còn PV3 chỉ chấp nhận khi không vội.</p>
       `
@@ -854,12 +926,12 @@ const BOOKS = [
       <ul>
         <li><strong>LTS biến thiên theo vị trí; nút giao và đầu cầu là điểm quyết định:</strong> Đoạn thẳng có thể chấp nhận được, nhưng hành trình bị ngắt quãng khi người đi phải dừng, dắt bộ hoặc chen vào dòng xe cắt ngang.</li>
       </ul>
-      ${fig('/images/muc3-nut-giao-dau-cau.jpg', 'Minh họa nút giao & đầu cầu')}
+      ${fig({ src: 'images/hinh-13.png', alt: 'Xe đạp đi chung dòng xe cơ giới cắt ngang tại nút giao và đầu cầu có nhiều biển cấm rẽ' }, 'Minh họa nút giao & đầu cầu')}
       <ul>
         <li><strong>“Quen đi” không đồng nghĩa với an toàn.</strong> PV1 và PV2 đều nói đã quen, nhưng PV2 vẫn phải xuống dắt bộ và luôn nhường xe cơ giới. Nhóm cho rằng thói quen là điều đáng lo nhất: người dùng thích nghi với rủi ro đến mức không còn nhận ra mình đang ở trong tình huống nguy hiểm. Đây là cảm nhận an toàn, chưa phải mức an toàn thực tế.</li>
         <li><strong>Cảm nhận khác nhau có thể do thời điểm và người dùng.</strong> PV4 đạp sáng sớm cuối tuần để thư giãn và không nêu bất an, còn PV3 đạp sau giờ làm và gặp kẹt xe.</li>
       </ul>
-      ${fig('/images/muc3-luu-luong-thoi-diem.jpg', 'Minh họa lưu lượng theo thời điểm')}
+      ${fig({ src: 'images/hinh-14.png', alt: 'Lưu lượng xe đạp di chuyển dọc tuyến ven kênh vào khung giờ vắng xe buổi sáng' }, 'Minh họa lưu lượng theo thời điểm')}
       <ul>
         <li><strong>Nỗi lo chính là bị xe cơ giới tông từ phía sau (PV3)</strong>, gắn với việc dùng chung làn không phân tách; vì vậy nhu cầu làn riêng xuất hiện ở cả PV2 và PV3.</li>
       </ul>
@@ -985,8 +1057,23 @@ const BOOKS = [
       </ul>
       <p>Cơ sở: kênh làm tăng độ vòng, thêm kết nối qua kênh làm giảm độ vòng (Chou et al., 2023); làn phân tách và nút giao rõ ràng giảm căng thẳng (Mekuria et al., 2012; Monsere et al., 2014).</p>
 
-      ${fig('/images/muc5-minh-hoa-pa1.png', 'Khung ảnh minh họa PA1')}
-      ${fig('/images/muc5-minh-hoa-pa2.png', 'Khung ảnh minh họa PA2')}
+      ${fig([
+        { src: 'images/hinh-15.png', alt: 'Hiện trạng đầu cầu Trần Khánh Dư phía Trường Sa với dải phân cách và biển hạn chế rẽ', label: 'Đầu cầu Trần Khánh Dư (Trường Sa)' },
+        { src: 'images/hinh-16.png', alt: 'Sơ đồ vạch dẫn hướng Vạch 5.1 hỗ trợ rẽ trái trực tiếp qua nút giao', label: 'Vạch dẫn hướng rẽ trái (Vạch 5.1)' },
+        { src: 'images/hinh-17.png', alt: 'Minh họa làn xe đạp sơn màu nổi bật nối thông liên tục dọc trục đường', label: 'Nối thông làn xe đạp liên tục' },
+        { src: 'images/hinh-18.png', alt: 'Biển báo làn đường dành cho xe đạp đi ngược chiều song song làn cơ giới', label: 'Biển phụ cho phép xe đạp ngược chiều' },
+        { src: 'images/hinh-19.png', alt: 'Hiện trạng mặt cắt trục đường một chiều khu vực Nguyễn Bỉnh Khiêm – Đinh Tiên Hoàng', label: 'Cặp đường một chiều thí điểm' },
+        { src: 'images/hinh-20.png', alt: 'Sơ đồ tổ chức làn xe thô sơ và khu vực làn chờ rẽ trái tại nút giao', label: 'Làn xe thô sơ & làn chờ rẽ trái' }
+      ], 'Minh họa PA1 – Mở lối rẽ trực tiếp tại đầu cầu, biển phụ xe thô sơ và nối thông tuyến')}
+      ${fig([
+        { src: 'images/hinh-21.png', alt: 'Gờ và vạch sơn giảm tốc cảnh báo phương tiện cơ giới tại vùng tiếp cận nút giao', label: 'Vạch & gờ giảm tốc tiếp cận' },
+        { src: 'images/hinh-22.png', alt: 'Mô hình nút giao có bảo vệ gồm đảo trú góc, vạch chờ và lối băng qua cho xe đạp', label: 'Cấu tạo nút giao có bảo vệ' },
+        { src: 'images/hinh-23.png', alt: 'Ảnh thực tế nút giao có bảo vệ với làn xe đạp sơn xanh và đảo trú an toàn', label: 'Nút giao đảo trú thực tế' },
+        { src: 'images/hinh-24.png', alt: 'Hiện trạng đầu cầu Trần Khánh Dư phía Hoàng Sa cần bố trí khu vực chờ và giảm xung đột', label: 'Đầu cầu Trần Khánh Dư (Hoàng Sa)' },
+        { src: 'images/hinh-25.png', alt: 'Sơ đồ hướng lưu thông qua các cầu dọc hành lang kênh Hoàng Sa – Trường Sa và cầu Kiệu', label: 'Sơ đồ lưu thông các đầu cầu' },
+        { src: 'images/hinh-26.png', alt: 'Thực tế sử dụng trụ mềm màu cam phân tách làn xe trên hành lang ven kênh', label: 'Trụ mềm phân tách dọc tuyến' },
+        { src: 'images/hinh-27.png', alt: 'Ảnh chụp từ trên cao tổ chức làn xe đạp sơn đỏ và khu vực chờ qua nút giao lớn', label: 'Tổ chức làn & vùng chờ qua nút giao' }
+      ], 'Minh họa PA2 – Vùng chờ xe đạp, đảo trú an toàn nút giao đầu cầu, giảm tốc và trụ mềm phân tách')}
       `,
       `
       <span class="pg-num">Mục V · Trang 2</span>
@@ -1104,6 +1191,12 @@ const BOOKS = [
       <p>PA1 nhỉnh hơn nhưng chênh lệch nhỏ (3,20 so với 2,80): hai phương án hòa khi trọng số an toàn gấp đôi và PA2 vượt khi gấp ba. Vì mở rẽ trái ở đầu cầu cần khu vực chờ và giảm tốc, nhóm đề xuất triển khai cả hai tại hai đầu cầu.</p>
 
       <p><strong>Gắn với vùng tiếp cận (Phần IV):</strong> Kết quả trong/ngoài vùng theo khoảng cách khó đổi nhờ PA1: ở ngưỡng 2.242 m cả ba điểm đã trong vùng, còn D1 ngoài vùng ở 1.529 m ngay cả theo ED (1.604 m). PA2 nhắm vào mắt xích LTS 3–4 là yếu tố quyết định D2 có vào vùng an toàn hay không.</p>
+
+      ${fig([
+        { src: 'images/hinh-28.png', alt: 'Sơ đồ quy hoạch tích hợp làn xe đạp, phạm vi nút giao, băng qua cầu và trạm bãi xe', label: 'Tích hợp làn tuyến – nút giao – cầu' },
+        { src: 'images/hinh-29.png', alt: 'Phối cảnh mặt cắt đường đô thị kết hợp làn xe đạp phân tách, cây xanh và nút giao an toàn', label: 'Phối cảnh kết hợp PA1 + PA2' },
+        { src: 'images/hinh-30.png', alt: 'Ảnh thực tế làn xe đạp được bảo vệ và đảo trú an toàn tại nút giao đô thị', label: 'Vùng chờ & làn bảo vệ tại nút giao' }
+      ], 'Minh họa định hướng triển khai đồng thời PA1 và PA2 tại hai đầu cầu')}
       `
     ]
   },
@@ -1158,6 +1251,14 @@ const BOOKS = [
       <span class="pg-num">Mục VII · Trang 2</span>
       <h4>Triển vọng bổ trợ đầu–cuối</h4>
       <p>Lợi ích dự kiến là rút ngắn đoạn đầu–cuối và giảm lo ngại về an toàn; chưa có số liệu kiểm chứng.</p>
+
+      ${fig([
+        { src: 'images/hinh-31.png', alt: 'Người dân quét mã sử dụng dịch vụ xe đạp công cộng chia sẻ TNGO tại điểm dừng', label: 'Xe đạp chia sẻ TNGO' },
+        { src: 'images/hinh-32.png', alt: 'Tàu buýt đường sông kết nối bến thủy ven kênh phục vụ hành trình đa phương thức', label: 'Xe buýt đường sông' },
+        { src: 'images/hinh-33.png', alt: 'Phối cảnh mô hình giao thông đa phương thức MaaS kết nối đường sắt đô thị, xe đạp và đi bộ', label: 'Không gian kết nối MaaS' },
+        { src: 'images/hinh-34.png', alt: 'Trạm xe đạp công cộng đặt ngay dưới nhà ga Metro và điểm dừng xe buýt', label: 'Kết nối Metro – Xe buýt – Xe đạp' },
+        { src: 'images/hinh-35.png', alt: 'Giao diện ứng dụng thông tin hành trình đa phương thức tích hợp Metro, xe buýt và xe đạp', label: 'Ứng dụng thông tin hành trình MaaS' }
+      ], 'Minh họa các giải pháp kết nối xe đạp với giao thông công cộng (MaaS)')}
       `
     ]
   }
@@ -1516,6 +1617,26 @@ function stepBook(dir){
   if(next >= 0 && next < B.length) openReader(next);
 }
 
+const lightbox = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+function openLightbox(src, alt, cap){
+  lbImg.src = src;
+  lbImg.alt = alt || '';
+  lbCap.textContent = cap || alt || '';
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  lbImg.src = '';
+}
+$('#lbClose').onclick = closeLightbox;
+lightbox.onclick = e => { if(e.target === lightbox || e.target === lbImg) closeLightbox(); };
+bmSpread.addEventListener('click', e => {
+  const img = e.target.closest('.report-fig img');
+  if(img) openLightbox(img.getAttribute('src'), img.alt, img.dataset.cap || img.alt);
+});
+
 $('#bmClose').onclick = closeReader;
 modalBackdrop.onclick = e => { if(e.target === modalBackdrop) closeReader(); };
 $('#bmSave').onclick = () => toggleSave(activeBook);
@@ -1535,15 +1656,17 @@ $('#bmFontUp').onclick = () => {
 
 addEventListener('resize', () => { if(activeBook >= 0) renderModalPages(); });
 addEventListener('keydown', e => {
-  if(e.key === '/' && document.activeElement !== qi && activeBook < 0){
+  if(e.key === 'Escape' && lightbox.classList.contains('open')){
+    closeLightbox();
+  } else if(e.key === '/' && document.activeElement !== qi && activeBook < 0){
     e.preventDefault();
     qi.focus();
   } else if(e.key === 'Escape' && activeBook >= 0){
     closeReader();
-  } else if(activeBook >= 0 && e.key === 'ArrowLeft'){
+  } else if(activeBook >= 0 && !lightbox.classList.contains('open') && e.key === 'ArrowLeft'){
     if(spreadIdx > 0) stepPage(-1);
     else stepBook(-1);
-  } else if(activeBook >= 0 && e.key === 'ArrowRight'){
+  } else if(activeBook >= 0 && !lightbox.classList.contains('open') && e.key === 'ArrowRight'){
     const stepSize = isMobileReader() ? 1 : 2;
     if(spreadIdx + stepSize < B[activeBook].pages.length) stepPage(1);
     else stepBook(1);
